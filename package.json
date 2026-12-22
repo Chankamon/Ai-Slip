@@ -1,0 +1,7 @@
+{
+  "name": "slip-today",
+  "private": true,
+  "description": "สลิปวันนี้: แอปจดรายจ่ายจากสลิป",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

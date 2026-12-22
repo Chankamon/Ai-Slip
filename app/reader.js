@@ -6,7 +6,7 @@ const MAX_PAGES = 5;
 const fail = (code) => Object.assign(new Error(code), { code });
 
 /* ---------- เตรียมรูปในเครื่อง: หมุนตามข้อมูลของกล้อง ย่อ และแปลงเป็น JPEG ---------- */
-const jpeg = (canvas) => new Promise((ok, no) => canvas.toBlob((b) => b ? ok(b) : no(fail('image')), 'image/jpeg', 0.88));
+const jpeg = (canvas, q = 0.88) => new Promise((ok, no) => canvas.toBlob((b) => b ? ok(b) : no(fail('image')), 'image/jpeg', q));
 async function photo(blob) {
   let bmp; try { bmp = await createImageBitmap(blob); } catch (e) { throw fail('image'); }
   const k = Math.min(1, Math.max(2400 / Math.max(bmp.width, bmp.height), 1080 / Math.min(bmp.width, bmp.height))), c = document.createElement('canvas');
@@ -19,16 +19,16 @@ async function turn(blob) { // หมุนตามเข็มนาฬิก�
   const g = c.getContext('2d'); g.translate(c.width, 0); g.rotate(Math.PI / 2); g.drawImage(bmp, 0, 0); bmp.close(); return jpeg(c);
 }
 /* ใบเสร็จยาวถ้าย่อทั้งใบตัวหนังสือจะเล็กเกินอ่าน จึงตัดเป็นท่อนซ้อนกันเล็กน้อย แล้วย่อแต่ละท่อนไม่เกิน 1.2 ล้านจุด */
-async function forReading(pages, most) {
+async function forReading(pages, most, q, px = 1.2e6) {
   const out = [];
   for (const [i, blob] of pages.entries()) {
     if (out.length >= most) break;
     const bmp = await createImageBitmap(blob), { width: w, height: h } = bmp, room = Math.max(1, most - out.length - (pages.length - i - 1));
     const n = h / w > 2.4 ? Math.min(room, Math.ceil(h / (w * 1.6))) : 1, part = h / n, over = n > 1 ? part * 0.06 : 0;
     for (let k = 0; k < n; k++) {
-      const y = Math.max(0, k * part - over), ph = Math.min(h, (k + 1) * part + over) - y, z = Math.min(1, Math.sqrt(1.2e6 / (w * ph))), c = document.createElement('canvas');
+      const y = Math.max(0, k * part - over), ph = Math.min(h, (k + 1) * part + over) - y, z = Math.min(1, Math.sqrt(px / (w * ph))), c = document.createElement('canvas');
       c.width = Math.max(1, Math.round(w * z)); c.height = Math.max(1, Math.round(ph * z));
-      const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(bmp, 0, y, w, ph, 0, 0, c.width, c.height); out.push(await jpeg(c));
+      const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(bmp, 0, y, w, ph, 0, 0, c.width, c.height); out.push(await jpeg(c, q));
     }
     bmp.close();
   }
@@ -102,7 +102,12 @@ async function viaClaude(pages, today, signal) {
   return (retry) => sample.json(slipPrompt(today, images.length, retry), { images, signal, cache: !retry });
 }
 async function viaServer(pages, today, signal) {
-  const images = await Promise.all((await forReading(pages, 6)).map(base64));
+  // เซิร์ฟเวอร์บางแบบ เช่น Vercel รับได้ไม่เกิน 4.5 MB ต่อครั้ง ถ้ารูปรวมกันใหญ่เกินจะย่อลงก่อนส่ง
+  let images = [];
+  for (const [q, px] of [[0.88, 1.2e6], [0.75, 9e5], [0.65, 6e5]]) {
+    images = await Promise.all((await forReading(pages, 6, q, px)).map(base64));
+    if (images.reduce((n, i) => n + i.length, 0) < 4e6) break;
+  }
   return async (retry) => {
     let res; try { res = await fetch('api/read-slip', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ images, retry }), signal }); }
     catch (e) { throw fail(signal.aborted ? 'cancelled' : 'offline'); }

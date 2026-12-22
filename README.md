@@ -7,7 +7,9 @@
 | โฟลเดอร์หรือไฟล์ | คืออะไร |
 |---|---|
 | `app/` | โค้ดแอปทั้งหมด (HTML, CSS, JavaScript) |
-| `server.js` | เซิร์ฟเวอร์สำหรับเปิดแอปบนเว็บของคุณเอง และส่งรูปสลิปให้ Claude อ่าน |
+| `server.js` | เซิร์ฟเวอร์สำหรับเปิดแอปในเครื่องหรือบนโฮสต์ที่รัน Node.js ได้ |
+| `lib/read-slip.js` | ส่งรูปสลิปให้ Claude อ่าน ใช้ร่วมกันทั้ง server.js และ Vercel |
+| `api/`, `vercel.json` | สำหรับขึ้น Vercel |
 | `design/` | ไฟล์ดีไซน์ทุกหน้าจอ (Claude Design) |
 | `design-system/` | Design system: สี ตัวอักษร ระยะห่าง คอมโพเนนต์ และโลโก้ |
 | `docs/` | สเปกที่ใช้สร้างแอป และวิธีตั้งเซิร์ฟเวอร์ |
@@ -38,7 +40,7 @@ set ANTHROPIC_API_KEY=ใส่คีย์ตรงนี้
 node server.js
 ```
 
-แล้วเปิด http://localhost:3000 รายละเอียดอยู่ใน `docs/server-setup.md`
+แล้วเปิด http://localhost:3000 รายละเอียดและวิธีขึ้น Vercel อยู่ใน `docs/server-setup.md`
 
 ห้ามเขียน API key ลงในไฟล์ใด ๆ ในโฟลเดอร์นี้
 

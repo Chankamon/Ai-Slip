@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>โลโก้สลิปวันนี้</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/slip-today/tokens.css">
+<link rel="stylesheet" href="ds/slip-today/components/bundle.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1240px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--ground); color: var(--ink); font-family: var(--font-text)">
+<div style="flex: 1 1 0; display: flex; justify-content: space-between; align-items: center; padding: 0 56px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: var(--space-2)"><img src="logo/app-icon.svg" alt="" style="width: 200px; height: 200px"><figcaption><span class="body-strong">ไอคอนหลัก</span><br><span class="caption" style="color: var(--ink-muted)">iPhone และที่ทั่วไป</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: var(--space-2)"><img src="logo/app-icon-round.svg" alt="" style="width: 200px; height: 200px"><figcaption><span class="body-strong">ทรงกลม</span><br><span class="caption" style="color: var(--ink-muted)">Android</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: var(--space-2)"><img src="logo/app-icon-mono.svg" alt="" style="width: 200px; height: 200px"><figcaption><span class="body-strong">สีเดียว</span><br><span class="caption" style="color: var(--ink-muted)">ไอคอนตามธีมของ Android</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: var(--space-2)"><span style="display: flex; align-items: flex-end; gap: var(--space-4); height: 200px"><img src="logo/app-icon-small.svg" alt="" style="width: 48px; height: 48px"><img src="logo/app-icon-small.svg" alt="" style="width: 32px; height: 32px"></span><figcaption><span class="body-strong">ขนาดเล็ก</span><br><span class="caption" style="color: var(--ink-muted)">48px ลงไป ตัดเส้นรองออก</span></figcaption></figure>
+</div>
+<div style="height: 360px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+<div style="display: grid; place-items: center; background: var(--surface)"><img src="logo/logo-on-light.svg" alt="สลิปวันนี้" style="width: 418px; height: 140px"></div>
+<div style="display: grid; place-items: center; background: #15182b"><img src="logo/logo-on-dark.svg" alt="สลิปวันนี้" style="width: 418px; height: 140px"></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

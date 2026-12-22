@@ -1,0 +1,10 @@
+<!-- @dsCard group="สรุปตามช่วงเวลา" height=348 -->
+<!doctype html><html lang="th"><head><meta charset="utf-8"><style>.g{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}.c{flex:0 1 344px;min-width:0;display:grid;gap:16px}</style></head><body><div id="r"></div>
+<script>(function(){var S=window.SlipToday,h=React.createElement,useState=React.useState;
+var B=[['จ.','จันทร์ 14 ธ.ค.',385],['อ.','อังคาร 15 ธ.ค.',612],['พ.','พุธ 16 ธ.ค.',298],['พฤ.','พฤหัสบดี 17 ธ.ค.',417.5],['ศ.','ศุกร์ 18 ธ.ค.',null],['ส.','เสาร์ 19 ธ.ค.',null],['อา.','อาทิตย์ 20 ธ.ค.',null]];
+var WEEK=B.map(function(x,i){return {label:x[0],full:x[1],value:x[2],current:i===3}});
+var MONTH={};[355,420,290,780,1240,865,340,410,0,525,690,1020,455,385,612,298,417.5].forEach(function(v,i){MONTH[i+1]=v});
+var CATS=[['food',3480],['goods',1862.5],['bills',1599],['travel',1215],['other',526],['health',420]].map(function(x){return {category:x[0],amount:x[1]}});
+var ROWS=[['ซูเปอร์มาร์เก็ตปากซอย','goods','18:20',245.5,'slip'],['ข้าวมันไก่','food','12:41',60,'slip'],['กาแฟเย็น','food','09:05',65,'slip'],['รถไฟฟ้า','travel','08:32',47,'manual']];
+function App(){return h('div',{className:'g'},h('div',{className:'c'},h(S.CategoryBreakdown,{items:CATS})))}
+ReactDOM.createRoot(document.getElementById('r')).render(h(App));})();</script></body></html>

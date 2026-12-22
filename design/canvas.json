@@ -1,0 +1,578 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-21T14:52:00Z"
+ },
+ "title": "หน้าแรก สลิปวันนี้",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "page-1",
+   "name": "Page 1"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "ต้นแบบกดได้",
+   "is_interactive": true
+  },
+  "Home-Normal.dc.html": {
+   "x": 620,
+   "y": 0,
+   "w": 390,
+   "h": 1020,
+   "title": "ปกติ (ต่ำกว่า 80%)"
+  },
+  "Home-Near.dc.html": {
+   "x": 1090,
+   "y": 0,
+   "w": 390,
+   "h": 1080,
+   "title": "ใกล้เต็มงบ (83.5%)"
+  },
+  "Home-Over.dc.html": {
+   "x": 1560,
+   "y": 0,
+   "w": 390,
+   "h": 1150,
+   "title": "เกินงบ"
+  },
+  "Empty.dc.html": {
+   "x": 2030,
+   "y": 0,
+   "w": 390,
+   "h": 1000,
+   "title": "ว่าง"
+  },
+  "Home-NoBudget.dc.html": {
+   "x": 2500,
+   "y": 0,
+   "w": 390,
+   "h": 1070,
+   "title": "ยังไม่ตั้งงบ"
+  },
+  "Home-PastDay.dc.html": {
+   "x": 2970,
+   "y": 0,
+   "w": 390,
+   "h": 1000,
+   "title": "ดูวันอื่น"
+  },
+  "Home-Calendar.dc.html": {
+   "x": 3440,
+   "y": 0,
+   "w": 390,
+   "h": 1020,
+   "title": "ปฏิทิน"
+  },
+  "Reading.dc.html": {
+   "x": 3910,
+   "y": 1640,
+   "w": 390,
+   "h": 844,
+   "title": "กำลังอ่านสลิป"
+  },
+  "Review.dc.html": {
+   "x": 4380,
+   "y": 1640,
+   "w": 390,
+   "h": 844,
+   "title": "ตรวจสลิป"
+  },
+  "Unreadable.dc.html": {
+   "x": 1560,
+   "y": 2760,
+   "w": 390,
+   "h": 844,
+   "title": "อ่านสลิปไม่ได้"
+  },
+  "Home-Saved.dc.html": {
+   "x": 4850,
+   "y": 1640,
+   "w": 390,
+   "h": 1340,
+   "title": "หลังบันทึก"
+  },
+  "Detail.dc.html": {
+   "x": 1090,
+   "y": 4140,
+   "w": 390,
+   "h": 844,
+   "title": "รายละเอียด: จากสลิป"
+  },
+  "Duplicate.dc.html": {
+   "x": 620,
+   "y": 4140,
+   "w": 390,
+   "h": 990,
+   "title": "สลิปซ้ำ"
+  },
+  "Detail-Manual.dc.html": {
+   "x": 1560,
+   "y": 4140,
+   "w": 390,
+   "h": 844,
+   "title": "รายละเอียด: จดเอง"
+  },
+  "Edit.dc.html": {
+   "x": 2030,
+   "y": 4140,
+   "w": 390,
+   "h": 844,
+   "title": "แก้ไขรายการ"
+  },
+  "Detail-Delete.dc.html": {
+   "x": 2500,
+   "y": 4140,
+   "w": 390,
+   "h": 844,
+   "title": "ยืนยันก่อนลบ และถามเรื่องภาพ"
+  },
+  "Home-Undo.dc.html": {
+   "x": 2970,
+   "y": 4140,
+   "w": 390,
+   "h": 1040,
+   "title": "หลังลบ: เลิกทำ 5 วินาที"
+  },
+  "Home-Excluded.dc.html": {
+   "x": 3440,
+   "y": 4140,
+   "w": 390,
+   "h": 1080,
+   "title": "ไม่นับเป็นรายจ่าย"
+  },
+  "Settings.dc.html": {
+   "x": 3910,
+   "y": 4140,
+   "w": 390,
+   "h": 1086,
+   "title": "ตั้งค่า"
+  },
+  "Pin-Set.dc.html": {
+   "x": 4380,
+   "y": 4140,
+   "w": 390,
+   "h": 844,
+   "title": "ตั้ง PIN"
+  },
+  "Lock.dc.html": {
+   "x": 4850,
+   "y": 4140,
+   "w": 390,
+   "h": 844,
+   "title": "หน้าล็อก"
+  },
+  "Summary-Week.dc.html": {
+   "x": 620,
+   "y": 5850,
+   "w": 390,
+   "h": 1166,
+   "title": "สรุป: สัปดาห์นี้"
+  },
+  "Summary-WeekPast.dc.html": {
+   "x": 1090,
+   "y": 5850,
+   "w": 390,
+   "h": 1309,
+   "title": "สรุป: สัปดาห์ก่อน"
+  },
+  "Summary-Month.dc.html": {
+   "x": 1560,
+   "y": 5850,
+   "w": 390,
+   "h": 1277,
+   "title": "สรุป: เดือน"
+  },
+  "Summary-Day.dc.html": {
+   "x": 2030,
+   "y": 5850,
+   "w": 390,
+   "h": 844,
+   "title": "สรุป: วัน"
+  },
+  "Summary-Empty.dc.html": {
+   "x": 2500,
+   "y": 5850,
+   "w": 390,
+   "h": 844,
+   "title": "สรุป: ไม่มีรายจ่าย"
+  },
+  "Budget.dc.html": {
+   "x": 2970,
+   "y": 5850,
+   "w": 390,
+   "h": 900,
+   "title": "งบ"
+  },
+  "Budget-Over.dc.html": {
+   "x": 3440,
+   "y": 5850,
+   "w": 390,
+   "h": 900,
+   "title": "งบ: เกินและใกล้เต็ม"
+  },
+  "Budget-None.dc.html": {
+   "x": 3910,
+   "y": 5850,
+   "w": 390,
+   "h": 900,
+   "title": "งบ: ยังไม่ตั้งบางช่วง"
+  },
+  "Budget-Edit.dc.html": {
+   "x": 4380,
+   "y": 5850,
+   "w": 390,
+   "h": 900,
+   "title": "แก้งบ"
+  },
+  "Forgot-Pin.dc.html": {
+   "x": 4850,
+   "y": 5850,
+   "w": 390,
+   "h": 844,
+   "title": "ลืม PIN"
+  },
+  "Dark-Home.dc.html": {
+   "x": 620,
+   "y": 7650,
+   "w": 390,
+   "h": 1080,
+   "title": "วันนี้"
+  },
+  "Dark-Review.dc.html": {
+   "x": 1090,
+   "y": 7650,
+   "w": 390,
+   "h": 844,
+   "title": "ตรวจสลิป"
+  },
+  "Dark-Duplicate.dc.html": {
+   "x": 1560,
+   "y": 7650,
+   "w": 390,
+   "h": 990,
+   "title": "สลิปซ้ำ"
+  },
+  "Dark-Detail.dc.html": {
+   "x": 2030,
+   "y": 7650,
+   "w": 390,
+   "h": 844,
+   "title": "รายละเอียด"
+  },
+  "Dark-Summary.dc.html": {
+   "x": 2500,
+   "y": 7650,
+   "w": 390,
+   "h": 1277,
+   "title": "สรุป"
+  },
+  "Dark-Budget.dc.html": {
+   "x": 2970,
+   "y": 7650,
+   "w": 390,
+   "h": 900,
+   "title": "งบ"
+  },
+  "Dark-Settings.dc.html": {
+   "x": 3440,
+   "y": 7650,
+   "w": 390,
+   "h": 1086,
+   "title": "ตั้งค่า"
+  },
+  "Splash.dc.html": {
+   "x": 620,
+   "y": -1400,
+   "w": 390,
+   "h": 844,
+   "title": "เปิดแอป"
+  },
+  "Splash-Dark.dc.html": {
+   "x": 1090,
+   "y": -1400,
+   "w": 390,
+   "h": 844,
+   "title": "เปิดแอป: ธีมมืด"
+  },
+  "Phone-Icon.dc.html": {
+   "x": 1560,
+   "y": -1400,
+   "w": 390,
+   "h": 844,
+   "title": "ไอคอนบนหน้าจอมือถือ"
+  },
+  "Logo.dc.html": {
+   "x": 2030,
+   "y": -1400,
+   "w": 1240,
+   "h": 844,
+   "title": "โลโก้ทุกแบบ"
+  },
+  "Welcome.dc.html": {
+   "x": 3350,
+   "y": -1400,
+   "w": 390,
+   "h": 844,
+   "title": "เปิดแอปครั้งแรก"
+  },
+  "Welcome-Budget.dc.html": {
+   "x": 3820,
+   "y": -1400,
+   "w": 390,
+   "h": 844,
+   "title": "ตั้งงบตอนเริ่ม"
+  },
+  "Camera.dc.html": {
+   "x": 620,
+   "y": 1640,
+   "w": 390,
+   "h": 844,
+   "title": "กล้อง: เริ่มเล็ง"
+  },
+  "Camera-Ready.dc.html": {
+   "x": 1090,
+   "y": 1640,
+   "w": 390,
+   "h": 844,
+   "title": "กล้อง: เห็นครบทั้งใบ"
+  },
+  "Camera-Shots.dc.html": {
+   "x": 1560,
+   "y": 1640,
+   "w": 390,
+   "h": 844,
+   "title": "กล้อง: ถ่ายหลายใบ"
+  },
+  "Camera-Dark.dc.html": {
+   "x": 2030,
+   "y": 1640,
+   "w": 390,
+   "h": 844,
+   "title": "กล้อง: แสงน้อย"
+  },
+  "Camera-Denied.dc.html": {
+   "x": 2500,
+   "y": 1640,
+   "w": 390,
+   "h": 844,
+   "title": "กล้อง: ไม่ได้รับสิทธิ์"
+  },
+  "Camera-Discard.dc.html": {
+   "x": 2970,
+   "y": 1640,
+   "w": 390,
+   "h": 844,
+   "title": "กล้อง: ถามก่อนทิ้งรูป"
+  },
+  "Consent.dc.html": {
+   "x": 3440,
+   "y": 1640,
+   "w": 390,
+   "h": 844,
+   "title": "ขอความยินยอมก่อนส่งรูป"
+  },
+  "Review-Blank.dc.html": {
+   "x": 620,
+   "y": 2760,
+   "w": 390,
+   "h": 874,
+   "title": "ช่องที่อ่านไม่ออก"
+  },
+  "Review-Self.dc.html": {
+   "x": 1090,
+   "y": 2760,
+   "w": 390,
+   "h": 918,
+   "title": "โอนเข้าบัญชีตัวเอง"
+  },
+  "Not-Slip.dc.html": {
+   "x": 2030,
+   "y": 2760,
+   "w": 390,
+   "h": 844,
+   "title": "ไม่พบสลิปในรูป"
+  },
+  "Multiple.dc.html": {
+   "x": 2500,
+   "y": 2760,
+   "w": 390,
+   "h": 844,
+   "title": "มีหลายใบในรูปเดียว"
+  },
+  "Offline.dc.html": {
+   "x": 2970,
+   "y": 2760,
+   "w": 390,
+   "h": 844,
+   "title": "ไม่มีอินเทอร์เน็ต"
+  },
+  "Home-Pending.dc.html": {
+   "x": 3440,
+   "y": 2760,
+   "w": 390,
+   "h": 1195,
+   "title": "สลิปรออ่าน"
+  },
+  "Write.dc.html": {
+   "x": 3910,
+   "y": 2760,
+   "w": 390,
+   "h": 844,
+   "title": "จดเอง"
+  },
+  "Duplicate-View.dc.html": {
+   "x": 4380,
+   "y": 2760,
+   "w": 390,
+   "h": 990,
+   "title": "ดูรายการเดิม"
+  },
+  "Pin-Recovery.dc.html": {
+   "x": 5320,
+   "y": 4140,
+   "w": 390,
+   "h": 844,
+   "title": "รหัสกู้คืน"
+  },
+  "Pin-Code.dc.html": {
+   "x": 5790,
+   "y": 4140,
+   "w": 390,
+   "h": 844,
+   "title": "ใส่รหัสกู้คืน"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Welcome.dc.html",
+  "Welcome-Budget.dc.html",
+  "Camera.dc.html",
+  "Camera-Ready.dc.html",
+  "Camera-Shots.dc.html",
+  "Camera-Dark.dc.html",
+  "Camera-Denied.dc.html",
+  "Camera-Discard.dc.html",
+  "Splash.dc.html",
+  "Splash-Dark.dc.html",
+  "Phone-Icon.dc.html",
+  "Logo.dc.html",
+  "Home-Normal.dc.html",
+  "Home-Near.dc.html",
+  "Home-Over.dc.html",
+  "Empty.dc.html",
+  "Home-NoBudget.dc.html",
+  "Home-PastDay.dc.html",
+  "Home-Calendar.dc.html",
+  "Consent.dc.html",
+  "Review-Blank.dc.html",
+  "Review-Self.dc.html",
+  "Not-Slip.dc.html",
+  "Multiple.dc.html",
+  "Offline.dc.html",
+  "Home-Pending.dc.html",
+  "Write.dc.html",
+  "Duplicate-View.dc.html",
+  "Reading.dc.html",
+  "Review.dc.html",
+  "Unreadable.dc.html",
+  "Home-Saved.dc.html",
+  "Detail.dc.html",
+  "Duplicate.dc.html",
+  "Detail-Manual.dc.html",
+  "Edit.dc.html",
+  "Detail-Delete.dc.html",
+  "Home-Undo.dc.html",
+  "Home-Excluded.dc.html",
+  "Settings.dc.html",
+  "Pin-Set.dc.html",
+  "Pin-Recovery.dc.html",
+  "Pin-Code.dc.html",
+  "Lock.dc.html",
+  "Summary-Week.dc.html",
+  "Summary-WeekPast.dc.html",
+  "Summary-Month.dc.html",
+  "Summary-Day.dc.html",
+  "Summary-Empty.dc.html",
+  "Budget.dc.html",
+  "Budget-Over.dc.html",
+  "Budget-None.dc.html",
+  "Budget-Edit.dc.html",
+  "Forgot-Pin.dc.html",
+  "Dark-Home.dc.html",
+  "Dark-Review.dc.html",
+  "Dark-Duplicate.dc.html",
+  "Dark-Detail.dc.html",
+  "Dark-Summary.dc.html",
+  "Dark-Budget.dc.html",
+  "Dark-Settings.dc.html"
+ ],
+ "notes": {
+  "row-a": {
+   "x": 620,
+   "y": -260,
+   "text": "A. หน้าวันนี้",
+   "kind": "title1",
+   "maxW": 3210,
+   "w": 240
+  },
+  "row-b": {
+   "x": 620,
+   "y": 1380,
+   "text": "B. ถ่ายและตรวจสลิป",
+   "kind": "title1",
+   "maxW": 4620,
+   "w": 240
+  },
+  "row-c": {
+   "x": 620,
+   "y": 3880,
+   "text": "C–E. สลิปซ้ำ รายละเอียด และตั้งค่า",
+   "kind": "title1",
+   "maxW": 4620,
+   "w": 240
+  },
+  "row-d": {
+   "x": 620,
+   "y": 5590,
+   "text": "สรุปและงบ",
+   "kind": "title1",
+   "maxW": 4620,
+   "w": 240
+  },
+  "row-e": {
+   "x": 620,
+   "y": 7390,
+   "text": "ธีมมืด",
+   "kind": "title1",
+   "maxW": 3210,
+   "w": 240
+  },
+  "row-logo": {
+   "x": 620,
+   "y": -1660,
+   "text": "โลโก้และเปิดแอป",
+   "kind": "title1",
+   "maxW": 3590,
+   "w": 240
+  }
+ },
+ "designSystems": [
+  {
+   "title": "สลิปวันนี้",
+   "namespace": "slip-today",
+   "artifact": "https://claude.ai/artifact/QpAaUFfMDFXPXteztV3tFp",
+   "version": "1797865839-db04",
+   "copiedAt": "2026-12-21T15:15:00Z"
+  }
+ ],
+ "attachments": {}
+}

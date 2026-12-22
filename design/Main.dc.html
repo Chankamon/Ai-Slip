@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>สลิปวันนี้ ต้นแบบกดได้</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/slip-today/tokens.css">
+<link rel="stylesheet" href="ds/slip-today/components/bundle.css">
+<link rel="stylesheet" href="app.css">
+<script src="ds/slip-today/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; width: 390px; height: {{height}}; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: var(--ground); color: var(--ink); font-family: var(--font-text)">
+
+  <sc-if value="{{isSplash}}" hint-placeholder-val="{{false}}">
+  <main style="flex: 1 1 0; display: grid; place-items: center">
+    <h1 style="margin: 0; line-height: 0"><sc-if value="{{isLight}}" hint-placeholder-val="{{true}}"><img src="logo/logo-on-light.svg" alt="สลิปวันนี้" style="width: 262px; height: 88px"></sc-if><sc-if value="{{isDark}}" hint-placeholder-val="{{false}}"><img src="logo/logo-on-dark.svg" alt="สลิปวันนี้" style="width: 262px; height: 88px"></sc-if></h1>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{isWelcome}}" hint-placeholder-val="{{false}}">
+  <main style="flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; background: var(--surface)">
+    <div style="position: relative; z-index: 1; flex: 1 0 50%; background: #1d3fbf">
+      <p class="title" style="margin: 0; padding: 20px var(--space-4) 0; color: #ffffff">สลิปวันนี้</p>
+      <svg viewBox="0 0 270 350" aria-hidden="true" style="position: absolute; left: 50%; top: 72px; height: calc(100% - 28px); transform: translateX(-50%)">
+      <g transform="rotate(-6 135 175)">
+        <path d="M45 22a10 10 0 0 1 10-10h160a10 10 0 0 1 10 10v300l-15-15-15 15-15-15-15 15-15-15-15 15-15-15-15 15-15-15-15 15-15-15-15 15z" fill="#fff" stroke="#D8D8D2" stroke-width="1.5" stroke-linejoin="round"></path>
+        <g fill="#15182B"><rect x="65" y="36" width="74" height="12" rx="6"></rect></g>
+        <g fill="#D8D8D2">
+          <rect x="65" y="68" width="92" height="9" rx="4.5"></rect><rect x="177" y="68" width="28" height="9" rx="4.5"></rect>
+          <rect x="65" y="92" width="66" height="9" rx="4.5"></rect><rect x="177" y="92" width="28" height="9" rx="4.5"></rect>
+          <rect x="65" y="116" width="80" height="9" rx="4.5"></rect><rect x="185" y="116" width="20" height="9" rx="4.5"></rect>
+          <rect x="65" y="236" width="104" height="9" rx="4.5"></rect><rect x="65" y="260" width="70" height="9" rx="4.5"></rect>
+        </g>
+        <rect x="16" y="146" width="238" height="68" rx="6" fill="#FFE24A"></rect>
+        <text x="135" y="198" text-anchor="middle" fill="#15182B" font-family="'Bai Jamjuree', sans-serif" font-size="52" font-weight="700">417.50</text>
+      </g>
+    </svg>
+    </div>
+    <div style="flex: 1 0 auto; display: flex; flex-direction: column; gap: var(--space-2); padding: 64px var(--space-4) var(--space-4)">
+      <h1 class="title" style="margin: 0">รู้ทุกวันว่าใช้ไปเท่าไหร่</h1>
+      <p class="body" style="margin: 0; color: var(--ink-muted)">เลือกสลิปจากเครื่อง แอปอ่านยอดให้<br>คุณตรวจแล้วบันทึก</p>
+      <div style="display: grid; gap: var(--space-1); margin-top: auto; padding-top: 20px">
+        <x-import component-from-global-scope="SlipToday.Button" block="{{yes}}" on-click="{{welcomeBudget}}">ตั้งงบรายวัน</x-import>
+        <x-import component-from-global-scope="SlipToday.Button" variant="quiet" block="{{yes}}" on-click="{{goHome}}">เริ่มเก็บสลิปเลย</x-import>
+      </div>
+    </div>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{isCamera}}" hint-placeholder-val="{{false}}">
+  <main class="cam" style="flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; background: #15182b; color: #ffffff">
+    <div style="display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; padding: 6px 8px; text-align: center">
+      <button type="button" class="iconbtn" aria-label="ปิดกล้อง" onClick="{{cam.close}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path> <path d="m6 6 12 12"></path></svg></button>
+      <h1 class="heading" style="margin: 0">ถ่ายสลิป</h1>
+      <button type="button" class="iconbtn" aria-label="{{cam.flashLabel}}" onClick="{{cam.flash}}"><sc-if value="{{cam.torch}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg></sc-if><sc-if value="{{cam.noTorch}}" hint-placeholder-val="{{true}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.513 4.856 13.12 2.17a.5.5 0 0 1 .86.46l-1.377 4.317"></path> <path d="M15.656 10H20a1 1 0 0 1 .78 1.63l-1.72 1.773"></path> <path d="M16.273 16.273 10.88 21.83a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14H4a1 1 0 0 1-.78-1.63l4.507-4.643"></path> <path d="m2 2 20 20"></path></svg></sc-if></button>
+    </div>
+    <sc-if value="{{cam.live}}" hint-placeholder-val="{{true}}">
+      <div style="position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; background: {{cam.desk}}">
+        <sc-if value="{{cam.bright}}" hint-placeholder-val="{{true}}"><span style="position: absolute; left: 50%; top: {{cam.slipTop}}; width: 230px; height: 330px; margin: -165px 0 0 -115px; box-sizing: border-box; padding: 28px 24px; display: flex; flex-direction: column; gap: 18px; background: #f6f6f3; transform: rotate(-2deg)"><i style="display: block; height: 9px; width: 45%; border-radius: 5px; background: #c9cad0"></i><i style="display: block; height: 9px; width: 90%; border-radius: 5px; background: #c9cad0"></i><i style="display: block; height: 9px; width: 70%; border-radius: 5px; background: #c9cad0"></i><i style="display: block; height: 9px; width: 82%; border-radius: 5px; background: #c9cad0"></i><i style="display: block; height: 9px; width: 60%; border-radius: 5px; background: #c9cad0"></i><i style="display: block; height: 9px; width: 90%; border-radius: 5px; background: #c9cad0"></i><i style="display: block; height: 9px; width: 50%; border-radius: 5px; background: #c9cad0"></i><i style="display: block; height: 9px; width: 74%; border-radius: 5px; background: #c9cad0"></i><i style="display: block; height: 9px; width: 38%; border-radius: 5px; background: #c9cad0"></i></span></sc-if>
+        <sc-if value="{{cam.dim}}" hint-placeholder-val="{{false}}"><span style="position: absolute; left: 50%; top: {{cam.slipTop}}; width: 230px; height: 330px; margin: -165px 0 0 -115px; box-sizing: border-box; padding: 28px 24px; display: flex; flex-direction: column; gap: 18px; background: #2a2b31; transform: rotate(-2deg)"><i style="display: block; height: 9px; width: 45%; border-radius: 5px; background: #383a42"></i><i style="display: block; height: 9px; width: 90%; border-radius: 5px; background: #383a42"></i><i style="display: block; height: 9px; width: 70%; border-radius: 5px; background: #383a42"></i><i style="display: block; height: 9px; width: 82%; border-radius: 5px; background: #383a42"></i><i style="display: block; height: 9px; width: 60%; border-radius: 5px; background: #383a42"></i><i style="display: block; height: 9px; width: 90%; border-radius: 5px; background: #383a42"></i><i style="display: block; height: 9px; width: 50%; border-radius: 5px; background: #383a42"></i><i style="display: block; height: 9px; width: 74%; border-radius: 5px; background: #383a42"></i><i style="display: block; height: 9px; width: 38%; border-radius: 5px; background: #383a42"></i></span></sc-if>
+        <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: 20px var(--space-4) var(--space-4)">
+          <div style="position: relative; flex: 1 1 0; min-height: 0; aspect-ratio: 3 / 4.2; max-width: 86%"><span style="position: absolute; left: 0; top: 0; width: 36px; height: 36px; box-sizing: border-box; border: solid #ffffff; border-width: 4px 0 0 4px; border-top-left-radius: 10px; transform: rotate(0deg)"></span><span style="position: absolute; right: 0; top: 0; width: 36px; height: 36px; box-sizing: border-box; border: solid #ffffff; border-width: 4px 0 0 4px; border-top-left-radius: 10px; transform: rotate(90deg)"></span><span style="position: absolute; right: 0; bottom: 0; width: 36px; height: 36px; box-sizing: border-box; border: solid #ffffff; border-width: 4px 0 0 4px; border-top-left-radius: 10px; transform: rotate(180deg)"></span><span style="position: absolute; left: 0; bottom: 0; width: 36px; height: 36px; box-sizing: border-box; border: solid #ffffff; border-width: 4px 0 0 4px; border-top-left-radius: 10px; transform: rotate(270deg)"></span></div>
+          <p class="body" aria-live="polite" style="margin: 0; padding: 5px 14px; border-radius: var(--radius-md); background: #15182bd9; text-align: center">{{cam.help}}</p>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{cam.denied}}" hint-placeholder-val="{{false}}">
+      <div style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); padding: var(--space-6) 45px; text-align: center">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path> <circle cx="12" cy="13" r="3"></circle></svg>
+        <p class="body" style="margin: 0 0 var(--space-2)">เปิดสิทธิ์กล้องในการตั้งค่า<br>หรือเลือกรูปจากเครื่อง</p>
+        <button type="button" class="sd-btn body-strong camsolid" style="width: 100%" onClick="{{cam.allow}}">ไปที่การตั้งค่า</button>
+        <button type="button" class="sd-btn body-strong camline" style="width: 100%" onClick="{{cam.add}}">เลือกรูป</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{cam.has}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4) 0">
+        <div style="flex: 1 1 0; min-width: 0; display: flex; gap: var(--space-2); overflow-x: auto; padding: 4px">
+          <sc-for list="{{cam.shots}}" as="h" hint-placeholder-count="3">
+            <button type="button" class="{{h.cls}}" style="width: 52px; height: 68px; flex: none" aria-pressed="{{h.on}}" aria-label="{{h.label}}" onClick="{{h.pick}}"><i style="top: 12px; width: 26px"></i><i style="top: 24px; width: 18px"></i><i style="top: 36px; width: 28px"></i><em>{{h.n}}</em></button>
+          </sc-for>
+        </div>
+        <div style="display: grid; justify-items: center; gap: 2px">
+          <span class="caption" aria-live="polite">{{cam.note}}</span>
+          <button type="button" class="sd-btn body-strong camline" onClick="{{cam.retake}}">{{cam.retakeLabel}}</button>
+        </div>
+      </div>
+    </sc-if>
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr); align-items: center; gap: var(--space-2); padding: var(--space-4) var(--space-4) 20px">
+      <button type="button" class="sd-btn body-strong" style="justify-self: start; background: none; color: #ffffff" onClick="{{cam.add}}">เลือกรูป</button>
+      <button type="button" class="shutter" aria-label="ถ่ายสลิป" disabled="{{cam.denied}}" onClick="{{cam.shoot}}"></button>
+      <div style="justify-self: end"><sc-if value="{{cam.has}}" hint-placeholder-val="{{false}}"><button type="button" class="sd-btn body-strong camsolid" onClick="{{cam.done}}">{{cam.doneLabel}}</button></sc-if></div>
+    </div>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{camAskOpen}}" hint-placeholder-val="{{false}}">
+  <div class="sheet">
+    <section aria-label="ยืนยันการทิ้งรูป">
+      <h2 class="heading" style="margin: 0">{{camAskTitle}}</h2>
+      <p class="body" style="margin: 0">รูปที่ถ่ายไว้ยังไม่ได้ตรวจและบันทึก</p>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)">
+        <x-import component-from-global-scope="SlipToday.Button" variant="danger" block="{{yes}}" on-click="{{camDiscard}}">ทิ้งรูป</x-import>
+        <x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{closeSheet}}">ถ่ายต่อ</x-import>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{isHome}}" hint-placeholder-val="{{true}}">
+  <main style="flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-6); padding: 20px var(--space-4) var(--space-6)">
+    <sc-if value="{{hasNotice}}" hint-placeholder-val="{{false}}">
+      <section class="told" role="status">
+        <x-import component-from-global-scope="SlipToday.Icon" name="check"></x-import>
+        <div style="flex: 1 1 0; min-width: 0">
+          <p class="body-strong" style="margin: 0">{{noticeTitle}}</p>
+          <sc-if value="{{noticeText}}" hint-placeholder-val="{{false}}"><p class="caption" style="margin: 0">{{noticeText}}</p></sc-if>
+          <sc-if value="{{noticeDate}}" hint-placeholder-val="{{false}}"><button type="button" class="textbtn label" style="padding: 0" onClick="{{seeNotice}}">{{noticeSee}}</button></sc-if>
+        </div>
+        <button type="button" class="iconbtn" style="margin-top: -8px" aria-label="ปิดข้อความ" onClick="{{closeNotice}}"><x-import component-from-global-scope="SlipToday.Icon" name="x"></x-import></button>
+      </section>
+    </sc-if>
+    <sc-if value="{{hasPending}}" hint-placeholder-val="{{false}}">
+      <section class="told">
+        <x-import component-from-global-scope="SlipToday.Icon" name="receipt-text"></x-import>
+        <div>
+          <p class="body-strong" style="margin: 0">{{pendingText}}</p>
+          <p class="caption" style="margin: 0">รูปเก็บอยู่ในเครื่องนี้</p>
+          <div style="display: flex; gap: var(--space-2); margin-left: calc(var(--space-2) * -1)"><button type="button" class="textbtn label" onClick="{{resume}}">อ่านต่อ</button><button type="button" class="textbtn label" onClick="{{dropPending}}">ลบรูป</button></div>
+        </div>
+      </section>
+    </sc-if>
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-right: -10px">
+      <h1 class="title" style="margin: 0">{{heading}}</h1>
+      <button type="button" class="iconbtn" aria-label="ตั้งค่า" onClick="{{openSettings}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path> <circle cx="12" cy="12" r="3"></circle></svg></button>
+    </div>
+    <section style="display: flex; flex-direction: column; gap: var(--space-2)">
+      <div style="display: flex; align-items: center; margin-left: -12px">
+        <button type="button" class="iconbtn" aria-label="วันก่อนหน้า" onClick="{{prevDay}}"><x-import component-from-global-scope="SlipToday.Icon" name="chevron-left"></x-import></button>
+        <button type="button" class="textbtn label" style="color: var(--ink)" aria-label="{{dateAria}}" onClick="{{openCalendar}}"><x-import component-from-global-scope="SlipToday.Icon" name="calendar-days"></x-import>{{dateLabel}}</button>
+        <button type="button" class="iconbtn" aria-label="วันถัดไป" disabled="{{isToday}}" onClick="{{nextDay}}"><x-import component-from-global-scope="SlipToday.Icon" name="chevron-right"></x-import></button>
+        <sc-if value="{{notToday}}" hint-placeholder-val="{{false}}">
+          <button type="button" class="textbtn label" style="margin-left: auto" onClick="{{goToday}}">กลับวันนี้</button>
+        </sc-if>
+      </div>
+      <p style="margin: 0; display: flex; align-items: baseline; gap: var(--space-2)"><span class="amount-hero sd-hl">{{day.amount}}</span><span class="body-strong">บาท</span></p>
+      <sc-if value="{{day.hasBudget}}" hint-placeholder-val="{{true}}">
+        <div class="meter" role="meter" aria-label="งบวันที่ใช้ไป" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{day.now}}" aria-valuetext="{{day.aria}}"><span class="{{day.tone}}" style="width: {{day.width}}"></span></div>
+        <div class="label" style="display: flex; justify-content: space-between; gap: var(--space-3)">
+          <span class="{{day.textTone}}">{{day.line}}</span>
+          <span style="color: var(--ink-muted); white-space: nowrap">งบ {{day.budget}}</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{day.noBudget}}" hint-placeholder-val="{{false}}">
+        <div><x-import component-from-global-scope="SlipToday.Button" variant="secondary" on-click="{{day.set}}">ตั้งงบวัน</x-import></div>
+      </sc-if>
+    </section>
+
+    <section class="sd-drop" style="gap: var(--space-3); padding: var(--space-4)">
+      <div>
+        <h2 class="body-strong" style="margin: 0">เพิ่มรายจ่าย</h2>
+        <p class="caption sd-muted">ถ่ายใหม่ หรือเลือกรูปและ PDF ได้หลายใบ</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); width: 100%">
+        <button type="button" class="sd-btn sd-btn-primary body-strong tall" onClick="{{openCamera}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path> <circle cx="12" cy="13" r="3"></circle></svg>ถ่ายสลิป</button>
+        <button type="button" class="sd-btn sd-btn-primary body-strong tall" onClick="{{pickSlips}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path> <polyline points="17 8 12 3 7 8"></polyline> <line x1="12" x2="12" y1="3" y2="15"></line></svg>เลือกสลิป</button>
+        <button type="button" class="sd-btn sd-btn-secondary body-strong tall" onClick="{{writeOwn}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path> <path d="m15 5 4 4"></path></svg>จดเอง</button>
+      </div>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3)">
+      <sc-for list="{{periods}}" as="p" hint-placeholder-count="2">
+        <section style="display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface)">
+          <h2 class="label" style="margin: 0; color: var(--ink-muted)">{{p.label}}</h2>
+          <span class="amount-md">{{p.amount}} บาท</span>
+          <sc-if value="{{p.hasBudget}}" hint-placeholder-val="{{true}}">
+            <div class="meter" role="meter" aria-label="{{p.meterLabel}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{p.now}}" aria-valuetext="{{p.aria}}"><span class="{{p.tone}}" style="width: {{p.width}}"></span></div>
+            <sc-if value="{{p.isNear}}" hint-placeholder-val="{{false}}"><span class="label t-near">ใกล้เต็มงบ</span></sc-if>
+            <span class="{{p.labelTone}}">{{p.short}}</span>
+            <span class="label" style="color: var(--ink-muted)">งบ {{p.budget}}</span>
+          </sc-if>
+          <sc-if value="{{p.noBudget}}" hint-placeholder-val="{{false}}">
+            <div style="padding-top: var(--space-2)"><x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{p.set}}">ตั้งงบ</x-import></div>
+          </sc-if>
+        </section>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{hasRows}}" hint-placeholder-val="{{true}}">
+      <div>
+        <x-import component-from-global-scope="SlipToday.DayGroup" date="{{listTitle}}" total="{{day.total}}">
+          <sc-for list="{{rows}}" as="row" hint-placeholder-count="4">
+            <sc-if value="{{row.counted}}" hint-placeholder-val="{{true}}">
+              <x-import component-from-global-scope="SlipToday.ExpenseRow" name="{{row.name}}" category="{{row.category}}" time="{{row.time}}" amount="{{row.amount}}" source="{{row.source}}" on-click="{{row.open}}"></x-import>
+            </sc-if>
+            <sc-if value="{{row.excluded}}" hint-placeholder-val="{{false}}">
+              <button type="button" class="sd-row" onClick="{{row.open}}">
+                <x-import component-from-global-scope="SlipToday.CategoryIcon" category="{{row.category}}"></x-import>
+                <span class="sd-row-main"><span class="body">{{row.name}}</span><span class="caption sd-muted">ไม่นับเป็นรายจ่าย</span></span>
+                <span class="amount-md sd-muted" style="text-decoration: line-through">{{row.amountText}}</span>
+              </button>
+            </sc-if>
+          </sc-for>
+        </x-import>
+      </div>
+    </sc-if>
+    <sc-if value="{{noRows}}" hint-placeholder-val="{{false}}">
+      <div><x-import component-from-global-scope="SlipToday.EmptyState" title="{{emptyTitle}}">รายการที่บันทึกจะขึ้นที่นี่</x-import></div>
+    </sc-if>
+  </main>
+  <sc-if value="{{hasUndo}}" hint-placeholder-val="{{false}}">
+    <div aria-live="polite" style="position: absolute; left: 16px; right: 16px; bottom: 76px; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4); border-radius: var(--radius-md); background: var(--ink); color: var(--ground); box-shadow: var(--shadow-lift)">
+      <span class="label">ลบ {{undoName}} แล้ว</span>
+      <button type="button" class="textbtn body-strong" style="color: var(--ground); text-decoration: underline; text-underline-offset: 4px" onClick="{{undoDelete}}">เลิกทำ</button>
+    </div>
+  </sc-if>
+  <x-import component-from-global-scope="SlipToday.TabBar" value="today" on-change="{{tab}}"></x-import>
+  </sc-if>
+
+  <sc-if value="{{isSummary}}" hint-placeholder-val="{{false}}">
+  <main style="flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-6); padding: 20px var(--space-4) var(--space-6)">
+    <h1 class="title" style="margin: 0">สรุป</h1>
+    <div><x-import component-from-global-scope="SlipToday.PeriodSwitch" name="{{switchName}}" value="{{sum.period}}" on-change="{{sum.setPeriod}}"></x-import></div>
+    <section style="display: flex; flex-direction: column; gap: var(--space-2)">
+      <div style="display: flex; align-items: center; margin-left: -12px">
+        <button type="button" class="iconbtn" aria-label="ช่วงก่อนหน้า" onClick="{{sum.prev}}"><x-import component-from-global-scope="SlipToday.Icon" name="chevron-left"></x-import></button>
+        <h2 class="label" aria-live="polite" style="margin: 0; padding: 0 var(--space-2)">{{sum.title}}</h2>
+        <button type="button" class="iconbtn" aria-label="ช่วงถัดไป" disabled="{{sum.atEnd}}" onClick="{{sum.next}}"><x-import component-from-global-scope="SlipToday.Icon" name="chevron-right"></x-import></button>
+      </div>
+      <p style="margin: 0; display: flex; align-items: baseline; gap: var(--space-2)"><span class="amount-hero sd-hl">{{sum.amount}}</span><span class="body-strong">บาท</span></p>
+      <sc-if value="{{sum.hasBudget}}" hint-placeholder-val="{{true}}">
+        <div class="meter" role="meter" aria-label="{{sum.meterLabel}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{sum.now}}" aria-valuetext="{{sum.aria}}"><span class="{{sum.tone}}" style="width: {{sum.width}}"></span></div>
+        <div class="label" style="display: flex; justify-content: space-between; gap: var(--space-3)">
+          <span class="{{sum.textTone}}">{{sum.line}}</span>
+          <span style="color: var(--ink-muted); white-space: nowrap">งบ {{sum.budget}}</span>
+        </div>
+      </sc-if>
+      <p class="caption sd-muted" style="margin: 0">{{sum.compare}}</p>
+      <sc-if value="{{sum.excludedText}}" hint-placeholder-val="{{false}}"><p class="caption sd-muted" style="margin: 0">{{sum.excludedText}}</p></sc-if>
+    </section>
+    <sc-if value="{{sum.isWeek}}" hint-placeholder-val="{{true}}">
+      <div><x-import component-from-global-scope="SlipToday.SpendBars" data="{{sum.bars}}" budget="{{sum.dayBudget}}" selected="{{sum.selected}}" on-select="{{sum.pickBar}}"></x-import></div>
+      <sc-if value="{{sum.noneText}}" hint-placeholder-val="{{false}}"><p class="caption sd-muted" style="margin: calc(var(--space-4) * -1) 0 0">{{sum.noneText}}</p></sc-if>
+      <sc-if value="{{sum.tell}}" hint-placeholder-val="{{false}}"><section class="{{sum.tellClass}}"><sc-if value="{{sum.overText}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="SlipToday.Icon" name="triangle-alert"></x-import></sc-if><div><sc-if value="{{sum.overText}}" hint-placeholder-val="{{false}}"><p class="body-strong" style="margin: 0; color: var(--over)">{{sum.overText}}</p></sc-if><sc-if value="{{sum.leftText}}" hint-placeholder-val="{{false}}"><p class="body" style="margin: 0">{{sum.leftText}}</p></sc-if></div></section></sc-if>
+      <section style="display: flex; flex-direction: column; gap: var(--space-2)">
+        <h2 class="heading" style="margin: 0">แต่ละวัน</h2>
+        <div style="border-radius: var(--radius-lg); background: var(--surface); overflow: hidden"><sc-for list="{{sum.days}}" as="d" hint-placeholder-count="4"><button type="button" class="dayrow" onClick="{{d.open}}"><span style="flex: 1 1 0; min-width: 0"><span class="body" style="display: block">{{d.label}}</span><span class="caption" style="display: block"><span class="sd-muted">{{d.count}}</span><sc-if value="{{d.over}}" hint-placeholder-val="{{false}}"><span class="t-over">{{d.over}}</span></sc-if></span></span><span class="amount-md">{{d.amount}}</span><x-import component-from-global-scope="SlipToday.Icon" name="chevron-right"></x-import></button></sc-for></div>
+      </section>
+    </sc-if>
+    <sc-if value="{{sum.isMonth}}" hint-placeholder-val="{{false}}">
+      <div class="{{calClass}}"><x-import component-from-global-scope="SlipToday.MonthCalendar" year="{{sum.year}}" month="{{sum.monthNo}}" values="{{sum.values}}" today="{{sum.todayNo}}" budget="{{calBudget}}" on-select="{{sum.pickDay}}"></x-import></div>
+    </sc-if>
+    <sc-if value="{{sum.showPick}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4); border-radius: var(--radius-md); background: var(--surface)">
+        <span class="label">{{sum.pickText}}</span>
+        <button type="button" class="textbtn body-strong" onClick="{{sum.openDay}}">ดูรายการ<x-import component-from-global-scope="SlipToday.Icon" name="chevron-right"></x-import></button>
+      </div>
+    </sc-if>
+    <sc-if value="{{sum.hasCats}}" hint-placeholder-val="{{true}}">
+      <section style="display: flex; flex-direction: column; gap: var(--space-2)">
+        <h2 class="heading" style="margin: 0">ใช้กับอะไรบ้าง</h2>
+        <div style="padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface)"><x-import component-from-global-scope="SlipToday.CategoryBreakdown" items="{{sum.cats}}"></x-import></div>
+      </section>
+    </sc-if>
+    <sc-if value="{{sum.noCats}}" hint-placeholder-val="{{false}}">
+      <div><x-import component-from-global-scope="SlipToday.EmptyState" title="ไม่มีรายจ่ายในช่วงนี้">เลือกช่วงอื่น หรือเพิ่มสลิปที่หน้าวันนี้</x-import></div>
+    </sc-if>
+  </main>
+  <x-import component-from-global-scope="SlipToday.TabBar" value="summary" on-change="{{tab}}"></x-import>
+  </sc-if>
+
+  <sc-if value="{{isBudget}}" hint-placeholder-val="{{false}}">
+  <main style="flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-6); padding: 20px var(--space-4) var(--space-6)">
+    <div>
+      <h1 class="title" style="margin: 0">งบ</h1>
+      <p class="body" style="margin: 0; color: var(--ink-muted)">ตั้งแยกกันได้ทั้งวัน สัปดาห์ และเดือน</p>
+    </div>
+    <sc-for list="{{budgets}}" as="b" hint-placeholder-count="3">
+      <section style="display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--space-4) var(--space-4); border-radius: var(--radius-lg); background: var(--surface)">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <h2 class="heading" style="margin: 0">{{b.title}}</h2>
+          <sc-if value="{{b.hasBudget}}" hint-placeholder-val="{{true}}"><button type="button" class="textbtn body-strong" aria-label="{{b.editLabel}}" onClick="{{b.set}}">แก้ไข</button></sc-if>
+        </div>
+        <sc-if value="{{b.hasBudget}}" hint-placeholder-val="{{true}}">
+          <p style="margin: 0; display: flex; align-items: baseline; gap: var(--space-2)"><span class="amount-lg">{{b.budget}}</span><span class="body">บาท</span></p>
+          <div class="meter" role="meter" aria-label="{{b.meterLabel}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{b.now}}" aria-valuetext="{{b.aria}}"><span class="{{b.tone}}" style="width: {{b.width}}"></span></div>
+          <div class="label" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-3)">
+            <span class="{{b.textTone}}">{{b.line}}</span>
+            <span style="color: var(--ink-muted)">ใช้ {{b.amount}}</span>
+          </div>
+          <sc-if value="{{b.pace}}" hint-placeholder-val="{{false}}"><p class="label" style="margin: 0; padding-top: var(--space-2); border-top: 1px solid var(--line)">{{b.pace}}</p></sc-if>
+        </sc-if>
+        <sc-if value="{{b.noBudget}}" hint-placeholder-val="{{false}}">
+          <p class="body" style="margin: 0">ใช้ไป {{b.amount}} บาท ยังไม่ได้ตั้งงบ</p>
+          <div><x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{b.set}}">ตั้งงบ</x-import></div>
+        </sc-if>
+      </section>
+    </sc-for>
+  </main>
+  <x-import component-from-global-scope="SlipToday.TabBar" value="budget" on-change="{{tab}}"></x-import>
+  </sc-if>
+
+  <sc-if value="{{isCheck}}" hint-placeholder-val="{{false}}">
+  <main style="flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-6); padding: 20px var(--space-4) var(--space-6)">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-right: -10px">
+      <h1 class="title" style="margin: 0">{{ck.title}}</h1>
+      <button type="button" class="iconbtn" aria-label="ปิด" onClick="{{ck.close}}"><x-import component-from-global-scope="SlipToday.Icon" name="x" size="{{big}}"></x-import></button>
+    </div>
+    <sc-if value="{{ck.isSlip}}" hint-placeholder-val="{{true}}">
+      <div style="display: grid; gap: 6px; margin-top: calc(var(--space-3) * -1)">
+        <div style="display: flex; gap: 4px" aria-hidden="true"><sc-for list="{{ck.steps}}" as="t" hint-placeholder-count="3"><i class="{{t.cls}}"></i></sc-for></div>
+        <p class="caption sd-muted" style="margin: 0">{{ck.stepText}}</p>
+      </div>
+    </sc-if>
+    <section class="paper" aria-label="{{ck.stepText}}">
+      <sc-if value="{{ck.isSlip}}" hint-placeholder-val="{{true}}">
+        <div style="display: flex; gap: var(--space-3)">
+          <button type="button" class="{{ck.slipClass}}" style="width: 72px; height: 96px; flex: none" aria-label="ขยายรูปสลิป" onClick="{{ck.zoom}}"><i style="top: 18px; width: 40px"></i><i style="top: 36px; width: 28px"></i><i style="top: 54px; width: 44px"></i></button>
+          <div style="flex: 1 1 0; min-width: 0">
+            <p class="body-strong" style="margin: 0">ตรวจแล้วบันทึก</p>
+            <sc-if value="{{ck.isForm}}" hint-placeholder-val="{{true}}"><label class="caption sd-muted" for="ck-ref">เลขอ้างอิง</label><input class="refbox body" id="ck-ref" autocomplete="off" placeholder="ไม่มี" value="{{ck.ref}}" onChange="{{ck.setRef}}"></sc-if>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ck.isWait}}" hint-placeholder-val="{{false}}">
+        <div class="wait" role="status">
+          <h2 class="heading" style="margin: 0">{{ck.waitText}}</h2>
+          <p class="caption sd-muted" style="margin: 0">อาจใช้เวลาถึง 1 นาที</p>
+          <div class="ghosts" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)"><x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{ck.skip}}">ไม่บันทึก</x-import><x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{ck.byHand}}">จดเองเลย</x-import></div>
+      </sc-if>
+      <sc-if value="{{ck.isStop}}" hint-placeholder-val="{{false}}">
+        <div class="wait" role="status">
+          <x-import component-from-global-scope="SlipToday.Icon" name="triangle-alert" size="{{huge}}"></x-import>
+          <h2 class="heading" style="margin: 0">{{ck.stopTitle}}</h2>
+          <p class="body sd-muted" style="margin: 0">{{ck.stopTip}}</p>
+        </div>
+        <sc-if value="{{ck.goRetake}}" hint-placeholder-val="{{false}}"><button type="button" class="sd-btn sd-btn-primary body-strong" style="width: 100%" onClick="{{ck.retake}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path> <circle cx="12" cy="13" r="3"></circle></svg>ถ่ายใหม่</button></sc-if><sc-if value="{{ck.goPick}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="SlipToday.Button" variant="primary" icon="upload" block="{{yes}}" on-click="{{ck.repick}}">เลือกรูปอื่น</x-import></sc-if><sc-if value="{{ck.goAgain}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="SlipToday.Button" variant="primary" block="{{yes}}" on-click="{{ck.again}}">ลองใหม่</x-import></sc-if>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)"><x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{ck.skip}}">ไม่บันทึก</x-import><x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{ck.byHand}}">จดเอง</x-import></div>
+      </sc-if>
+      <sc-if value="{{ck.isForm}}" hint-placeholder-val="{{true}}">
+        <sc-if value="{{ck.hand}}" hint-placeholder-val="{{false}}"><p class="caption sd-muted" style="margin: 0">ดูจากรูปแล้วจดเอง แตะรูปเพื่อขยาย</p></sc-if>
+        <sc-if value="{{ck.dup}}" hint-placeholder-val="{{false}}">
+          <div class="alarm">
+            <x-import component-from-global-scope="SlipToday.Icon" name="triangle-alert"></x-import>
+            <div>
+              <p class="label" style="margin: 0; font-weight: 600">สลิปนี้อาจซ้ำ</p>
+              <p class="caption" style="margin: 0 0 var(--space-2)">{{ck.dupText}}</p>
+              <x-import component-from-global-scope="SlipToday.Button" variant="secondary" on-click="{{ck.peek}}">ดูรายการเดิม</x-import>
+            </div>
+          </div></sc-if>
+        <div>
+          <x-import component-from-global-scope="SlipToday.TextField" id="ck-amount" label="จำนวนเงิน" suffix="บาท" big="{{yes}}" input-mode="decimal" placeholder="0.00" value="{{ck.amount}}" on-change="{{ck.setAmount}}" check="{{ck.amountNote}}" error="{{ck.amountError}}"></x-import>
+          <sc-if value="{{ck.fee}}" hint-placeholder-val="{{false}}"><p class="caption sd-muted" style="margin: 4px 0 0">รวมค่าธรรมเนียม {{ck.fee}} บาท</p></sc-if>
+        </div>
+        <x-import component-from-global-scope="SlipToday.TextField" id="ck-payee" label="จ่ายให้" value="{{ck.payee}}" on-change="{{ck.setPayee}}" check="{{ck.payeeNote}}"></x-import>
+        <div class="two">
+          <div class="field">
+            <span class="label">{{ck.dateLabel}}</span>
+            <button type="button" class="{{ck.dateClass}}" aria-label="{{ck.dateAria}}" onClick="{{ck.pickDate}}">{{ck.dateText}}<x-import component-from-global-scope="SlipToday.Icon" name="calendar-days"></x-import></button>
+            <sc-if value="{{ck.dateNote}}" hint-placeholder-val="{{false}}"><p class="caption note"><x-import component-from-global-scope="SlipToday.Icon" name="triangle-alert" size="{{small}}"></x-import>{{ck.dateNote}}</p></sc-if>
+          </div>
+          <div class="field"><span class="label">เวลา</span><button type="button" class="{{ck.timeClass}}" aria-label="{{ck.timeAria}}" onClick="{{ck.pickTime}}">{{ck.timeText}}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle> <polyline points="12 6 12 12 16 14"></polyline></svg></button><sc-if value="{{ck.timeNote}}" hint-placeholder-val="{{false}}"><p class="caption note"><x-import component-from-global-scope="SlipToday.Icon" name="triangle-alert" size="{{small}}"></x-import>{{ck.timeNote}}</p></sc-if></div>
+        </div>
+        <sc-if value="{{ck.isEdit}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="SlipToday.TextField" id="ck-eref" label="เลขอ้างอิง" placeholder="ไม่มี" value="{{ck.ref}}" on-change="{{ck.setRef}}"></x-import></sc-if>
+        <x-import component-from-global-scope="SlipToday.CategoryPicker" name="{{ck.catName}}" value="{{ck.category}}" on-change="{{ck.setCategory}}"></x-import>
+        <sc-if value="{{ck.self}}" hint-placeholder-val="{{false}}">
+          <fieldset class="ask-count" aria-describedby="ck-count">
+            <legend class="label">โอนเข้าบัญชีตัวเอง ไม่นับเป็นรายจ่ายไหม</legend>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)">
+              <button type="button" class="{{ck.noClass}}" aria-pressed="{{ck.isNo}}" onClick="{{ck.countNo}}">ไม่นับ</button>
+              <button type="button" class="{{ck.yesClass}}" aria-pressed="{{ck.isYes}}" onClick="{{ck.countYes}}">นับเป็นรายจ่าย</button>
+            </div>
+            <sc-if value="{{ck.countError}}" hint-placeholder-val="{{false}}"><p class="caption note t-over" id="ck-count"><x-import component-from-global-scope="SlipToday.Icon" name="triangle-alert" size="{{small}}"></x-import>เลือกว่าจะนับหรือไม่นับ</p></sc-if>
+          </fieldset></sc-if>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)"><x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{ck.skip}}">{{ck.skipLabel}}</x-import><x-import component-from-global-scope="SlipToday.Button" variant="primary" block="{{yes}}" on-click="{{ck.save}}">{{ck.saveLabel}}</x-import></div>
+      </sc-if>
+    </section>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{isDetail}}" hint-placeholder-val="{{false}}">
+  <main style="flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-6); padding: 20px var(--space-4) var(--space-6)">
+    <div style="display: flex; align-items: center; gap: var(--space-1); margin-left: -12px">
+      <button type="button" class="iconbtn" aria-label="ย้อนกลับ" onClick="{{goBack}}"><x-import component-from-global-scope="SlipToday.Icon" name="chevron-left"></x-import></button>
+      <h1 class="title" style="margin: 0">รายละเอียดรายจ่าย</h1>
+    </div>
+    <section style="display: flex; align-items: center; gap: var(--space-3)">
+      <x-import component-from-global-scope="SlipToday.CategoryIcon" category="{{dt.category}}"></x-import>
+      <div style="flex: 1 1 0; min-width: 0">
+        <h2 class="heading" style="margin: 0; line-height: 1.45">{{dt.name}}</h2>
+        <p class="caption sd-muted" style="margin: 0">{{dt.meta}}</p>
+      </div>
+      <p class="body-strong" style="margin: 0; white-space: nowrap"><span class="amount-lg">{{dt.amount}}</span> บาท</p>
+    </section>
+    <sc-if value="{{dt.hasSlip}}" hint-placeholder-val="{{true}}">
+      <button type="button" class="peekslip" onClick="{{dt.openSlip}}">
+        <span style="flex: 1 1 0"><span class="body-strong" style="display: block; color: var(--brand)">เปิดดูสลิป</span><span class="caption sd-muted" style="display: block">ซ่อนชื่อและเลขบัญชีไว้</span></span>
+        <span class="slip veil" aria-hidden="true"><i style="top: 14px; width: 34px; height: 8px"></i><i style="top: 32px; width: 22px"></i><i style="top: 44px; width: 36px"></i><i style="top: 58px; width: 28px"></i></span>
+      </button>
+    </sc-if>
+    <sc-if value="{{dt.noSlip}}" hint-placeholder-val="{{false}}">
+      <div><x-import component-from-global-scope="SlipToday.Button" variant="secondary" icon="upload" block="{{yes}}" on-click="{{attachSlip}}">แนบสลิป</x-import></div>
+    </sc-if>
+    <dl class="facts"><sc-for list="{{dt.facts}}" as="f" hint-placeholder-count="3"><div><dt class="body sd-muted">{{f.label}}</dt><dd class="body">{{f.value}}</dd></div></sc-for></dl>
+    <label class="tick"><input type="checkbox" checked="{{detailExcluded}}" onChange="{{toggleDetail}}"><span><span class="body" style="display: block">ไม่นับเป็นรายจ่าย</span><span class="caption sd-muted" style="display: block">ใช้กับเงินที่โอนเข้าบัญชีตัวเองหรือออกแทนเพื่อน</span></span></label>
+    <div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-2); margin-top: auto">
+      <x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{askDelete}}">ลบ</x-import>
+      <x-import component-from-global-scope="SlipToday.Button" icon="pencil" block="{{yes}}" on-click="{{editDetail}}">แก้ไขรายการ</x-import>
+    </div>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{isSettings}}" hint-placeholder-val="{{false}}">
+  <main style="flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-6); padding: 20px var(--space-4) var(--space-6)">
+    <div style="display: flex; align-items: center; gap: var(--space-1); margin-left: -12px">
+      <button type="button" class="iconbtn" aria-label="กลับหน้าวันนี้" onClick="{{goHome}}"><x-import component-from-global-scope="SlipToday.Icon" name="chevron-left"></x-import></button>
+      <h1 class="title" style="margin: 0">ตั้งค่า</h1>
+    </div>
+    <section style="display: flex; flex-direction: column; gap: var(--space-2)">
+      <h2 class="heading" style="margin: 0">ล็อกแอป</h2>
+      <div style="display: flex; flex-direction: column; padding: var(--space-1) var(--space-4); border-radius: var(--radius-lg); background: var(--surface)">
+        <label class="switch">
+          <span><span class="body">ล็อกด้วย PIN</span><span class="caption sd-muted">ถามรหัส 6 หลักทุกครั้งที่เปิดแอป</span></span>
+          <input type="checkbox" role="switch" checked="{{hasPin}}" onChange="{{togglePin}}">
+        </label>
+        <label class="switch" style="border-top: 1px solid var(--line)">
+          <span><span class="body">สแกนใบหน้าหรือลายนิ้วมือ</span><span class="caption sd-muted">{{bioNote}}</span></span>
+          <input type="checkbox" role="switch" checked="{{bio}}" disabled="{{noPin}}" onChange="{{toggleBio}}">
+        </label>
+      </div>
+      <sc-if value="{{hasPin}}" hint-placeholder-val="{{false}}">
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)">
+          <x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{changePin}}">เปลี่ยน PIN</x-import>
+          <x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{lockNow}}">ล็อกตอนนี้</x-import>
+        </div>
+      </sc-if>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: var(--space-2)">
+      <h2 class="heading" style="margin: 0">ธีม</h2>
+      <div class="themes" role="group" aria-label="ธีม"><sc-for list="{{themes}}" as="m" hint-placeholder-count="3"><button type="button" class="{{m.cls}}" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for></div>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: var(--space-2)">
+      <h2 class="heading" style="margin: 0">ข้อมูลเก็บที่ไหน</h2>
+      <div class="body" style="display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface)">
+        <p style="margin: 0"><strong>เก็บในเครื่องนี้เท่านั้น</strong> ทั้งรายการ รูปสลิป งบ และ PIN</p>
+        <p style="margin: 0">{{claudeText}}</p>
+        <sc-if value="{{consented}}" hint-placeholder-val="{{false}}"><div><x-import component-from-global-scope="SlipToday.Button" variant="secondary" on-click="{{stopClaude}}">เลิกส่งรูปให้ Claude</x-import></div></sc-if>
+        <p style="margin: 0">ถ้าลบแอป ล้างข้อมูลเบราว์เซอร์ เปลี่ยนเครื่อง หรือเครื่องหาย ข้อมูลจะหายไปด้วยและ<span style="white-space: nowrap">กู้คืนไม่ได้</span></p>
+        <p style="margin: 0">PIN กันคนอื่นเปิดแอปดู แต่ไม่ได้เข้ารหัสข้อมูลในเครื่อง</p>
+        <p style="margin: 0">การสแกนใบหน้าหรือลายนิ้วมือใช้ระบบของเครื่อง แอปไม่ได้เก็บใบหน้าหรือลายนิ้วมือ</p>
+      </div>
+    </section>
+    <button type="button" class="textbtn body-strong" onClick="{{replay}}">ดูหน้าเปิดแอปครั้งแรกอีกครั้ง</button>
+    <sc-if value="{{isLight}}" hint-placeholder-val="{{true}}"><img src="logo/logo-on-light.svg" alt="สลิปวันนี้" style="width: 134px; height: 45px; align-self: center; margin-top: auto"></sc-if><sc-if value="{{isDark}}" hint-placeholder-val="{{false}}"><img src="logo/logo-on-dark.svg" alt="สลิปวันนี้" style="width: 134px; height: 45px; align-self: center; margin-top: auto"></sc-if>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{isPin}}" hint-placeholder-val="{{false}}">
+  <main style="flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: var(--space-6); padding: var(--space-3) var(--space-4) var(--space-6)">
+    <div style="align-self: stretch; min-height: 44px; margin-left: -12px">
+      <sc-if value="{{pinCanCancel}}" hint-placeholder-val="{{true}}">
+        <button type="button" class="iconbtn" aria-label="ยกเลิก" onClick="{{cancelPin}}"><x-import component-from-global-scope="SlipToday.Icon" name="chevron-left"></x-import></button>
+      </sc-if>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-2); margin-top: auto; text-align: center">
+      <sc-if value="{{pinForgot}}" hint-placeholder-val="{{false}}"><img src="logo/app-icon.svg" alt="" style="width: 72px; height: 72px; margin-bottom: var(--space-2)"></sc-if>
+      <h1 class="title" style="margin: 0">{{pinTitle}}</h1>
+      <p class="{{pinNoteClass}}" aria-live="polite" style="margin: 0; min-height: 24px">{{pinNote}}</p>
+    </div>
+    <div role="img" aria-label="{{pinCount}}" style="display: flex; gap: var(--space-4)">
+      <sc-for list="{{pinDots}}" as="d" hint-placeholder-count="6"><span class="{{d.cls}}"></span></sc-for>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 80px); gap: var(--space-3); margin-bottom: auto">
+      <sc-for list="{{pinKeys}}" as="k" hint-placeholder-count="9"><button type="button" class="key amount-lg" onClick="{{k.press}}">{{k.n}}</button></sc-for>
+      <div style="display: grid"><sc-if value="{{pinBio}}" hint-placeholder-val="{{false}}"><button type="button" class="key" aria-label="สแกนใบหน้าหรือลายนิ้วมือ" onClick="{{useBio}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path> <path d="M17 3h2a2 2 0 0 1 2 2v2"></path> <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path> <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path> <path d="M8 14s1.5 2 4 2 4-2 4-2"></path> <path d="M9 9h.01"></path> <path d="M15 9h.01"></path></svg></button></sc-if></div>
+      <button type="button" class="key amount-lg" onClick="{{pinZero}}">0</button>
+      <button type="button" class="key" aria-label="ลบตัวสุดท้าย" onClick="{{pinBack}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"></path> <path d="m12 9 6 6"></path> <path d="m18 9-6 6"></path></svg></button>
+    </div>
+    <div style="min-height: 44px"><sc-if value="{{pinForgot}}" hint-placeholder-val="{{false}}"><button type="button" class="textbtn body-strong" onClick="{{openForgot}}">ลืม PIN</button></sc-if></div>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{isNote}}" hint-placeholder-val="{{false}}">
+  <main style="flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: var(--space-4) var(--space-4) var(--space-6)">
+    <div style="display: grid; justify-items: center; gap: var(--space-2); margin-top: auto; text-align: center">
+      <h1 class="title" style="margin: 0">จดรหัสกู้คืนไว้</h1>
+      <p class="body" style="margin: 0">ถ้าลืม PIN ใช้รหัสนี้ตั้ง PIN ใหม่ได้ เก็บไว้<span style="white-space: nowrap">นอกเครื่องนี้</span> แอปจะไม่แสดงรหัสนี้อีก</p>
+      <p class="recovery">{{recoveryText}}</p>
+    </div>
+    <div style="display: grid; gap: var(--space-2); width: 100%; margin-top: auto"><x-import component-from-global-scope="SlipToday.Button" variant="primary" block="{{yes}}" on-click="{{noted}}">จดแล้ว</x-import><sc-if value="{{noteCancel}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{cancelPin}}">ยกเลิก</x-import></sc-if></div>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{isForgot}}" hint-placeholder-val="{{false}}">
+  <main style="flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: var(--space-4) var(--space-4) var(--space-6)">
+    <div style="display: grid; justify-items: center; gap: var(--space-2); margin-top: auto; text-align: center">
+      <h1 class="title" style="margin: 0">ลืม PIN</h1>
+      <p class="body" style="margin: 0">เลือกวิธียืนยัน แล้วตั้ง PIN ใหม่ รายการและรูปสลิปทั้งหมดยังอยู่</p>
+    </div>
+    <div style="display: grid; gap: var(--space-2); width: 100%; margin-top: auto"><sc-if value="{{bio}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="SlipToday.Button" variant="primary" block="{{yes}}" on-click="{{useDeviceCode}}">ยืนยันด้วยระบบของเครื่อง</x-import></sc-if><x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{enterCode}}">ใส่รหัสกู้คืน</x-import><x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{backToPin}}">กลับไปใส่ PIN</x-import><button type="button" class="textbtn body-strong" style="color: var(--over)" onClick="{{askWipe}}">ไม่มีรหัสกู้คืน ล้างข้อมูลแล้วเริ่มใหม่</button></div>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{wipeOpen}}" hint-placeholder-val="{{false}}">
+  <div class="sheet">
+    <section aria-label="ยืนยันการล้างข้อมูล">
+      <h2 class="heading" style="margin: 0">ล้างข้อมูลทั้งหมด?</h2>
+      <p class="body" style="margin: 0">รายการ รูปสลิป งบ และ PIN ในเครื่องนี้จะถูกลบและกู้คืนไม่ได้</p>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)"><x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{closeSheet}}">ยกเลิก</x-import><x-import component-from-global-scope="SlipToday.Button" variant="danger" block="{{yes}}" on-click="{{wipe}}">ล้างข้อมูล</x-import></div>
+    </section>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{deleteOpen}}" hint-placeholder-val="{{false}}">
+  <div class="sheet">
+    <section aria-label="ยืนยันการลบ">
+      <h2 class="heading" style="margin: 0">ลบรายการนี้?</h2>
+      <p class="body" style="margin: 0">{{deleteText}}</p>
+      <sc-if value="{{dt.hasSlip}}" hint-placeholder-val="{{true}}"><p class="body" style="margin: 0">ถ้าเก็บภาพไว้ ภาพจะไปอยู่ใน "สลิปรออ่าน" ที่หน้าวันนี้</p><label class="tick"><input type="checkbox" checked="{{dropImage}}" onChange="{{toggleDrop}}"><span class="body">ลบภาพสลิปด้วย</span></label></sc-if>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)">
+        <x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{closeSheet}}">ยกเลิก</x-import>
+        <x-import component-from-global-scope="SlipToday.Button" variant="danger" block="{{yes}}" on-click="{{confirmDelete}}">ลบรายการ</x-import>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{wheelOpen}}" hint-placeholder-val="{{false}}">
+  <div class="sheet">
+    <section aria-label="เลือกเวลา">
+      <h2 class="heading" style="margin: 0">เวลาในสลิป</h2>
+      <p class="caption sd-muted" style="margin: 0">เลื่อนขึ้นลงเพื่อเลือก แบบ 24 ชั่วโมง</p>
+      <div class="wheels">
+        <div class="col" role="listbox" aria-label="ชั่วโมง"><sc-for list="{{wheelHours}}" as="w" hint-placeholder-count="24"><button type="button" role="option" class="{{w.cls}}" aria-selected="{{w.on}}" onClick="{{w.pick}}">{{w.label}}</button></sc-for></div>
+        <b aria-hidden="true">.</b>
+        <div class="col" role="listbox" aria-label="นาที"><sc-for list="{{wheelMinutes}}" as="w" hint-placeholder-count="60"><button type="button" role="option" class="{{w.cls}}" aria-selected="{{w.on}}" onClick="{{w.pick}}">{{w.label}}</button></sc-for></div>
+        <span class="body" aria-hidden="true">น.</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)">
+        <x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{wheelClear}}">ไม่มีเวลา</x-import>
+        <x-import component-from-global-scope="SlipToday.Button" block="{{yes}}" on-click="{{wheelOk}}">ตกลง</x-import>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{calendarOpen}}" hint-placeholder-val="{{false}}">
+  <div class="sheet">
+    <section aria-label="เลือกวันที่">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <h2 class="heading" style="margin: 0">{{calMonth}}</h2>
+        <div style="display: flex">
+          <button type="button" class="iconbtn" aria-label="เดือนก่อนหน้า" onClick="{{calPrev}}"><x-import component-from-global-scope="SlipToday.Icon" name="chevron-left"></x-import></button>
+          <button type="button" class="iconbtn" aria-label="เดือนถัดไป" disabled="{{calAtEnd}}" onClick="{{calNext}}"><x-import component-from-global-scope="SlipToday.Icon" name="chevron-right"></x-import></button>
+          <button type="button" class="iconbtn" aria-label="ปิดปฏิทิน" onClick="{{closeSheet}}"><x-import component-from-global-scope="SlipToday.Icon" name="x"></x-import></button>
+        </div>
+      </div>
+      <p class="label" style="margin: 0; color: var(--ink-muted)">{{calHint}}</p>
+      <div class="{{calClass}}"><x-import component-from-global-scope="SlipToday.MonthCalendar" year="{{calYear}}" month="{{calMonthNo}}" values="{{calValues}}" today="{{calToday}}" budget="{{calBudget}}" on-select="{{calSelect}}"></x-import></div>
+    </section>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{budgetOpen}}" hint-placeholder-val="{{false}}">
+  <div class="sheet">
+    <section aria-label="ตั้งงบ">
+      <h2 class="heading" style="margin: 0">{{budgetTitle}}</h2>
+      <x-import component-from-global-scope="SlipToday.TextField" id="budget-input" label="งบ" suffix="บาท" big="{{yes}}" input-mode="decimal" value="{{budgetText}}" on-change="{{setBudgetText}}" hint="{{budgetHint}}" error="{{budgetError}}"></x-import>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)">
+        <x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{closeSheet}}">ยกเลิก</x-import>
+        <x-import component-from-global-scope="SlipToday.Button" block="{{yes}}" disabled="{{budgetInvalid}}" on-click="{{saveBudget}}">บันทึกงบ</x-import>
+      </div>
+      <sc-if value="{{budgetExists}}" hint-placeholder-val="{{false}}"><button type="button" class="textbtn body-strong" style="color: var(--over)" onClick="{{clearBudget}}">เอางบนี้ออก</button></sc-if>
+    </section>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{discardOpen}}" hint-placeholder-val="{{false}}">
+  <div class="sheet">
+    <section aria-label="ยืนยันการออก">
+      <h2 class="heading" style="margin: 0">{{discardTitle}}</h2>
+      <p class="body" style="margin: 0">{{discardText}}</p>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)">
+        <x-import component-from-global-scope="SlipToday.Button" variant="danger" block="{{yes}}" on-click="{{discard}}">ออก</x-import>
+        <x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{closeSheet}}">{{discardStay}}</x-import>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{consentOpen}}" hint-placeholder-val="{{false}}">
+  <div class="sheet">
+    <section aria-label="ขอความยินยอม">
+      <h2 class="heading" style="margin: 0">ส่งรูปไปอ่านที่ Claude?</h2>
+      <p class="body" style="margin: 0">รูปสลิปจะถูกส่งไปอ่านที่ Claude ซึ่งเป็นบริการ AI ของบริษัท Anthropic ในรูปอาจมีชื่อและเลขบัญชีบางส่วน</p>
+      <p class="body" style="margin: 0">รายการและรูปที่บันทึกแล้วเก็บในเครื่องนี้เท่านั้น</p>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)"><x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{consentNo}}">จดเอง</x-import><x-import component-from-global-scope="SlipToday.Button" variant="primary" block="{{yes}}" on-click="{{consentYes}}">ยินยอมให้อ่าน</x-import></div>
+    </section>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{peekOpen}}" hint-placeholder-val="{{false}}">
+  <div class="sheet">
+    <section aria-label="รายการเดิม">
+      <h2 class="heading" style="margin: 0">รายการเดิม</h2>
+      <dl class="peek"><sc-for list="{{peekRows}}" as="f" hint-placeholder-count="6"><div><dt class="body sd-muted">{{f.label}}</dt><dd class="body">{{f.value}}</dd></div></sc-for></dl>
+      <x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{closeSheet}}">ปิด</x-import>
+    </section>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{zoomOpen}}" hint-placeholder-val="{{false}}">
+  <div class="sheet" style="justify-content: center; align-items: center; gap: var(--space-4); background: #15182bf2; padding: var(--space-4)">
+    <figure aria-label="ภาพสลิปขยาย" style="margin: 0; width: 300px; box-sizing: border-box; padding: 28px 24px; background: {{zoomPaper}}; color: {{zoomInk}}; transform: rotate({{zoomAngle}})">
+      <p class="label" style="margin: 0 0 16px">สลิปตัวอย่าง · โอนเงินสำเร็จ</p>
+      <p class="amount-lg" style="margin: 0 0 16px">{{zoomAmount}} บาท</p>
+      <p class="label" style="margin: 0">ถึง</p>
+      <p class="body" style="margin: 0 0 12px; filter: {{zoomPayeeBlur}}">{{zoomPayee}}</p>
+      <p class="label" style="margin: 0">วันที่และเวลา</p>
+      <p class="body" style="margin: 0 0 12px; filter: {{zoomDateBlur}}">{{zoomDate}}</p>
+      <p class="label" style="margin: 0">เลขอ้างอิง</p>
+      <p class="body" style="margin: 0">{{zoomRef}}</p>
+    </figure>
+    <div style="display: flex; gap: var(--space-2)">
+      <sc-if value="{{zoomTurn}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="SlipToday.Button" variant="secondary" on-click="{{turn}}">หมุนรูป</x-import></sc-if><sc-if value="{{zoomTurned}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="SlipToday.Button" on-click="{{readTurned}}">อ่านใหม่</x-import></sc-if>
+      <x-import component-from-global-scope="SlipToday.Button" variant="secondary" icon="x" on-click="{{closeSheet}}">ปิดภาพ</x-import>
+    </div>
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"start":{"editor":"enum","options":["live","splash","welcome","welcomebudget","camera","camready","camshots","camdark","camdenied","camask","normal","near","over","empty","nobudget","pastday","calendar","consent","reading","review","blank","selftransfer","unreadable","notslip","multiple","offline","pending","write","saved","duplicate","dupview","detail","manualdetail","edit","delete","undo","excluded","settings","pin","recovery","lock","forgot","code","sumday","sumweek","sumweekpast","summonth","sumempty","budget","budgetover","budgetedit","budgetnone"],"default":"live"},"height":{"editor":null,"default":"844px"},"$preview":{"width":390,"height":844}}'>
+const TODAY = '2026-12-17';
+const MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const SHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const FULL = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+const DAYS = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+const CATS = { food: 'อาหาร', travel: 'เดินทาง', goods: 'ของใช้', bills: 'บิล', health: 'สุขภาพ', other: 'อื่น ๆ' };
+const RECOVERY = '14889963'; // รหัสตัวอย่างในต้นแบบ แอปจริงสุ่มใหม่ทุกครั้ง
+const PERIOD = { day: 'วัน', week: 'สัปดาห์', month: 'เดือน' };
+
+// ข้อมูลตัวอย่าง: วันที่ | ชื่อ | หมวด | เวลา | ยอด | ที่มา | ผู้รับถ้าต่างจากชื่อ
+const SEED = `1|ข้าวกลางวัน|food|12:20|75|slip
+1|ของใช้ในบ้าน|goods|18:40|280|slip
+2|เติมบัตรรถไฟฟ้า|travel|08:10|300|slip
+2|ข้าวเย็น|food|19:05|120|slip
+3|ข้าวกลางวัน|food|12:15|90|slip
+3|แท็กซี่|travel|21:10|200|manual
+4|บิลน้ำประปา|bills|10:05|400|slip
+4|ข้าวกับเพื่อน|food|19:30|380|slip
+5|ค่าอินเทอร์เน็ต|bills|09:00|799|slip
+5|ซูเปอร์มาร์เก็ตปากซอย|goods|17:25|441|slip
+6|ข้าวกับครอบครัว|food|12:45|865|slip
+7|ข้าวกลางวัน|food|12:10|140|slip
+7|แท็กซี่|travel|20:15|200|manual
+8|ข้าวเย็น|food|18:50|150|slip
+8|เครื่องเขียน|goods|13:30|260|slip
+10|ยาแก้แพ้|health|11:20|180|slip
+10|ข้าวกลางวัน|food|12:30|345|slip
+11|เสื้อ|goods|18:05|490|slip
+11|ข้าวเย็น|food|19:20|200|slip
+12|ของขวัญ|other|15:10|520|slip
+12|ข้าวกับเพื่อน|food|19:00|500|slip
+13|ข้าวกลางวัน|food|12:00|255|slip
+13|แท็กซี่|travel|16:40|200|manual
+14|ข้าวกลางวัน|food|12:25|135|slip
+14|ซักรีด|other|18:10|250|slip
+15|ข้าวเย็น|food|19:15|312|slip
+15|เติมบัตรรถไฟฟ้า|travel|08:05|300|slip
+16|ข้าวกลางวัน|food|12:35|98|slip
+16|ของใช้ในบ้าน|goods|18:30|200|slip|ร้านสะดวกซื้อ
+17|ซูเปอร์มาร์เก็ตปากซอย|goods|18:20|245.5|slip
+17|ข้าวมันไก่|food|12:41|60|slip||noref
+17|กาแฟเย็น|food|09:05|65|slip
+17|รถไฟฟ้า|travel|08:32|47|manual`;
+
+// สลิปตัวอย่างที่ "อ่าน" ได้: ช่องว่างคืออ่านไม่ออก check คือเหตุผลที่ต้องตรวจ seen คือสิ่งที่ตาคนเห็นในรูป
+const SLIP = {
+  shop: { amount: '245.50', date: '2026-12-17', time: '18.20', payee: 'ซูเปอร์มาร์เก็ตปากซอย', category: 'goods', ref: 'ตัวอย่าง 0429', check: { payee: 'ชื่อร้านอ่านไม่ชัด เทียบกับสลิปอีกครั้ง' } },
+  tea: { amount: '85.00', date: '2026-12-17', time: '12.58', payee: 'ร้านชาปากซอย', category: 'food', ref: 'ตัวอย่าง 0501', check: { payee: 'ชื่อร้านอ่านไม่ชัด เทียบกับสลิปอีกครั้ง' } },
+  self: { amount: '1005.00', fee: '5.00', date: '2026-12-17', time: '19.12', payee: 'สมชาย ใจดี', category: 'other', ref: 'ตัวอย่าง 0502', self: true },
+  blank: { amount: '', date: '', time: '', payee: 'ร้านยาใกล้บ้าน', category: 'health', ref: 'ตัวอย่าง 0503', check: { amount: 'อ่านยอดไม่ออก กรอกจากสลิป', date: 'อ่านวันที่ไม่ออก เลือกจากสลิป', time: 'ไม่พบเวลา' }, seen: { amount: '320.00', date: '2026-12-15', time: '20.41' } },
+  dark: { stop: 'unreadable', seen: { amount: '150.00', date: '2026-12-14', time: '18.02', payee: 'ร้านผลไม้' } }
+};
+const LIVE = ['tea', 'shop', 'self', 'blank', 'dark'];
+const WHY = {
+  unreadable: ['อ่านสลิปไม่ได้', 'ถ่ายใหม่ หรือจดเอง', 'retake'], not_slip: ['ไม่พบสลิปในรูปนี้', 'เลือกรูปอื่น', 'pick'],
+  multiple: ['มีหลายใบในรูปเดียว', 'ถ่ายทีละใบ', 'retake'], offline: ['ไม่มีอินเทอร์เน็ต', 'เก็บรูปไว้ในเครื่องแล้ว ลองใหม่หรือจดเอง', 'again']
+};
+
+const pad = (n) => String(n).padStart(2, '0');
+const parse = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const key = (d) => d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate());
+const shift = (k, n) => { const d = parse(k); d.setUTCDate(d.getUTCDate() + n); return key(d); };
+const weekStart = (k) => shift(k, -((parse(k).getUTCDay() + 6) % 7));
+const shortDate = (k) => { const d = parse(k); return d.getUTCDate() + ' ' + SHORT[d.getUTCMonth()]; };
+const fullDate = (k) => shortDate(k) + ' ' + (parse(k).getUTCFullYear() + 543);
+const money = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const whole = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+const toNumber = (t) => { const s = String(t || '').replace(/[,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(s) ? Number(s) : NaN; };
+const goodTime = (t) => /^([01]\d|2[0-3])[:.][0-5]\d$/.test(t || '');
+/* เวลาแบบไทย 24 ชั่วโมง: เก็บเป็น 13:05 แสดงเป็น 13.05 */
+/* วงล้อเวลา: เรียงให้ค่าที่เลือกอยู่แถวกลาง เลื่อนวนได้ */
+const ring = (n, at = 0, set) => Array.from({ length: n }, (_, k) => (at - 2 + k + n) % n).map((i) => ({ label: String(i).padStart(2, '0'), on: i === at, cls: i === at ? 'is-on' : '', pick: () => set(i) }));
+const th = (t) => (t ? String(t).replace(':', '.') : '');
+const formatTime = (t) => { const d = String(t).replace(/\D/g, '').slice(0, 4); return d.length > 2 ? d.slice(0, 2) + '.' + d.slice(2) : d; };
+
+// ยอดทุกช่วงคิดจากรายการชุดเดียว ไม่เก็บยอดแยก
+const sumWhere = (list, test) => list.reduce((s, e) => s + (!e.excluded && test(e) ? Math.round(e.amount * 100) : 0), 0) / 100;
+const totalsFor = (list, k) => {
+  const from = weekStart(k), to = shift(from, 6), month = k.slice(0, 7);
+  return { day: sumWhere(list, (e) => e.date === k), week: sumWhere(list, (e) => e.date >= from && e.date <= to), month: sumWhere(list, (e) => e.date.slice(0, 7) === month) };
+};
+const budgetView = (spent, budget) => {
+  const amount = money(spent);
+  if (!budget) return { amount, total: spent, hasBudget: false, noBudget: true, isNear: false };
+  const pct = spent / budget * 100, over = spent > budget, near = !over && pct >= 80;
+  const remain = over ? 'เกินงบ ' + money(spent - budget) + ' บาท' : 'เหลือ ' + money(budget - spent) + ' บาท';
+  const textTone = over ? 't-over' : near ? 't-near' : 't-ok', line = near ? 'ใกล้เต็มงบ · ' + remain : remain;
+  return { amount, total: spent, hasBudget: true, noBudget: false, isNear: near, tone: over ? 'over' : near ? 'near' : 'ok',
+    textTone, labelTone: 'label ' + textTone, short: over ? remain : remain.replace(' บาท', ''), line, aria: line, width: Math.min(100, pct) + '%', now: Math.round(Math.min(100, pct)), budget: whole(budget) };
+};
+
+const imageOf = (e) => ({ amount: money(e.amount), date: e.date, time: e.time, payee: e.payee, ref: e.ref });
+// ช่วงเวลาของหน้าสรุป และช่วงก่อนหน้าที่มีจำนวนวันเท่ากัน
+const lastOf = (k) => { const [y, m] = k.split('-').map(Number); return key(new Date(Date.UTC(y, m, 0))); };
+const rangeOf = (p, k) => (p === 'day' ? { from: k, to: k } : p === 'week' ? { from: weekStart(k), to: shift(weekStart(k), 6) } : { from: k.slice(0, 7) + '-01', to: lastOf(k) });
+const daysBetween = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+const previous = (p, k) => {
+  const now = rangeOf(p, k), open = now.to >= TODAY, before = rangeOf(p, shift(now.from, -1));
+  const to = open ? shift(before.from, daysBetween(now.from, TODAY)) : before.to;
+  return { from: before.from, to: to > before.to ? before.to : to, open };
+};
+const within = (g) => (e) => e.date >= g.from && e.date <= g.to;
+
+const seedEntries = () => SEED.split('\n').map((l, i) => {
+  const [d, name, category, time, amount, source, payee, noref] = l.split('|');
+  const e = { id: 's' + i, date: '2026-12-' + pad(d), name, payee: payee || name, category, time, amount: Number(amount), source, excluded: false, ref: source === 'slip' && !noref ? 'ตัวอย่าง 04' + pad(i) : '' };
+  return source === 'slip' ? { ...e, image: imageOf(e) } : e;
+});
+const empty = { kind: 'slip', amount: '', fee: '', date: '', time: '', payee: '', category: 'other', ref: '', self: false, counts: '', check: {}, error: {} };
+const makeSlip = (name, i, state = 'wait') => { const x = SLIP[name], seen = x.seen || {}; return { ...empty, ...x, id: name + i, state: x.stop && state === 'form' ? 'stop' : state, why: x.stop || '',
+  image: { amount: x.amount ? money(toNumber(x.amount) - (toNumber(x.fee) || 0)) : seen.amount, date: x.date || seen.date, time: x.time || seen.time, payee: x.payee || seen.payee, ref: x.ref || '', blurPayee: !!(x.check || {}).payee, blurDate: !x.date, dark: !!x.stop } }; };
+
+// สลิปซ้ำ: เลขอ้างอิงก่อน ถ้าฝั่งใดไม่มีจึงเทียบยอด วันที่ เวลา และผู้รับ
+const findDup = (c, entries) => c.kind !== 'slip' || c.state !== 'form' ? null : entries.find((e) => c.ref && e.ref ? c.ref === e.ref
+  : c.date && c.payee && toNumber(c.amount) === Number(e.amount) && c.date === e.date && th(c.time) === th(e.time) && c.payee.trim() === (e.payee || '').trim()) || null;
+const toEntry = (c, i) => ({ id: 'a' + Date.now() + '-' + i, date: c.date, time: goodTime(c.time) ? c.time.replace('.', ':') : '', payee: c.payee.trim(), name: c.payee.trim() || 'ไม่ได้ใส่ชื่อ', category: c.category || 'other', amount: toNumber(c.amount), source: c.kind, excluded: c.self && c.counts === 'no', ref: c.ref || '', image: c.kind === 'slip' ? c.image : undefined });
+const savedNotice = (list) => {
+  const other = {}; list.forEach((e) => { if (e.date !== TODAY) other[e.date] = (other[e.date] || 0) + 1; });
+  const days = Object.keys(other).sort().reverse();
+  return { title: 'บันทึก ' + list.length + ' รายการแล้ว', text: days.length ? 'ไม่ใช่ของวันนี้: ' + days.map((k) => shortDate(k) + ' ' + other[k] + ' รายการ').join(', ') : '', date: days[0] };
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = this.initial(props.start ?? 'live');
+  }
+  initial(start) {
+    const all = seedEntries(), s = { screen: 'home', viewed: TODAY, entries: all, budgets: { day: 500, week: 3500, month: 15000 }, sheet: null, notice: null, slips: [], at: 0, saved: [], pending: 0, consent: start !== 'live', detail: null, undo: null, cam: { shots: 0, picked: 0, retake: false, torch: false, scene: 'normal' }, sumP: 'week', sumAt: TODAY, sumPick: null, pin: null, bio: false, pad: null };
+    const today = (e) => e.date === TODAY;
+    if (start === 'normal') s.entries = all.filter((e) => !today(e) || e.amount !== 245.5);
+    if (start === 'over') s.entries = [...all, { id: 'x1', date: TODAY, name: 'ข้าวเย็นกับเพื่อน', payee: 'ข้าวเย็นกับเพื่อน', category: 'food', time: '19.40', amount: 240, source: 'slip' }];
+    if (start === 'empty') s.entries = all.filter((e) => !today(e));
+    if (start === 'nobudget') s.budgets = { day: null, week: null, month: null };
+    if (start === 'pastday') s.viewed = '2026-12-15';
+    if (start === 'calendar') s.sheet = { type: 'calendar', month: '2026-12' };
+    const slips = (names, state) => { s.screen = 'check'; s.slips = names.map((n, i) => makeSlip(n, i, state)); };
+    if (start === 'consent') s.sheet = { type: 'consent', count: 3 };
+    if (start === 'reading') slips(['shop', 'self', 'blank'], 'wait');
+    if (start === 'review') { slips(['shop', 'self', 'blank'], 'form'); s.entries = all.filter((e) => e.amount !== 245.5); }
+    if (start === 'blank') { slips(['shop', 'self', 'blank'], 'form'); s.at = 2; }
+    if (start === 'selftransfer') { slips(['shop', 'self', 'blank'], 'form'); s.at = 1; }
+    if (start === 'duplicate' || start === 'dupview') slips(['shop'], 'form');
+    if (start === 'dupview') s.sheet = { type: 'peek' };
+    if (start === 'unreadable') slips(['dark'], 'form');
+    const stop = { notslip: 'not_slip', multiple: 'multiple', offline: 'offline' }[start];
+    if (stop) { slips(start === 'offline' ? ['shop', 'self'] : ['shop'], 'wait'); s.slips = s.slips.map((c) => ({ ...c, state: 'stop', why: stop })); }
+    if (start === 'pending') s.pending = 2;
+    if (start === 'write') { s.screen = 'check'; s.slips = [{ ...empty, id: 'own', kind: 'manual', state: 'form', date: TODAY }]; }
+    if (start === 'saved') {
+      const list = [{ ...makeSlip('tea', 0, 'form'), check: {} }, { ...makeSlip('tea', 1), amount: '240.00', time: '19.12', payee: 'ร้านข้าวต้มโต้รุ่ง', ref: 'ตัวอย่าง 0505' }, { ...makeSlip('blank', 2), amount: '320.00', date: '2026-12-15', time: '20.41' }].map(toEntry);
+      s.entries = [...all, ...list]; s.notice = savedNotice(list);
+    }
+    const first = all.find(today), own = all.find((e) => today(e) && e.source === 'manual');
+    if (start === 'detail' || start === 'delete') { s.screen = 'detail'; s.detail = first.id; }
+    if (start === 'delete') s.sheet = { type: 'delete', drop: true };
+    if (start === 'manualdetail') { s.screen = 'detail'; s.detail = own.id; }
+    if (start === 'edit') { s.screen = 'check'; s.detail = first.id; s.slips = [this.editSlip(first)]; }
+    if (start === 'undo') { s.entries = all.filter((e) => e !== first); s.undo = { entry: first, at: all.indexOf(first) }; }
+    if (start === 'excluded') s.entries = all.map((e) => (e === first ? { ...e, excluded: true } : e));
+    if (start === 'settings') { s.screen = 'settings'; s.pin = '000000'; s.bio = true; }
+    if (start === 'pin') { s.screen = 'pin'; s.pad = { mode: 'set', digits: '12', back: 'settings' }; }
+    if (start.startsWith('welcome')) s.screen = 'welcome';
+    if (start === 'welcomebudget') s.sheet = { type: 'budget', period: 'day', text: '500' };
+    if (start.startsWith('cam')) {
+      s.screen = 'camera';
+      Object.assign(s.cam, { camready: { scene: 'ready' }, camshots: { scene: 'ready', shots: 3, picked: 2 }, camdark: { scene: 'dark' }, camdenied: { scene: 'denied' }, camask: { scene: 'ready', shots: 3, picked: 2 } }[start]);
+      if (start === 'camask') s.sheet = { type: 'camask' };
+    }
+    if (start === 'recovery') { s.screen = 'pin'; s.pad = { mode: 'note', digits: '', first: '000000', back: 'settings' }; }
+    if (start === 'forgot' || start === 'code') { s.screen = 'pin'; s.pin = '000000'; s.bio = true; s.pad = { mode: start, digits: '' }; }
+    if (start.startsWith('sum')) {
+      s.screen = 'summary';
+      Object.assign(s, { sumday: { sumP: 'day' }, sumweek: {}, sumweekpast: { sumAt: '2026-12-10', sumPick: '2026-12-12' }, summonth: { sumP: 'month' }, sumempty: { sumP: 'month', sumAt: '2026-11-15' } }[start]);
+    }
+    if (start.startsWith('budget')) s.screen = 'budget';
+    if (start === 'budgetover') s.budgets = { day: 400, week: 2000, month: 15000 };
+    if (start === 'budgetnone') s.budgets = { day: 500, week: null, month: null };
+    if (start === 'budgetedit') s.sheet = { type: 'budget', period: 'week', text: '3500' };
+    if (start === 'lock') { s.screen = 'pin'; s.pin = '000000'; s.bio = true; s.pad = { mode: 'unlock', digits: '' }; }
+    if (start === 'live' || start === 'splash') s.screen = 'splash';
+    return s;
+  }
+  // หน้าเปิดแอป: ต้นแบบกดได้ไปหน้าเปิดแอปครั้งแรกต่อเอง ส่วนภาพหน้าจอค้างไว้
+  leaveSplash() { if ((this.props.start ?? 'live') === 'live') this.timer = setTimeout(() => this.setState((s) => (s.screen === 'splash' ? { screen: 'welcome' } : {})), 1000); }
+  componentDidMount() { this.leaveSplash(); }
+  componentDidUpdate(prev) {
+    if (prev && prev.start !== this.props.start) { clearTimeout(this.timer); clearTimeout(this.undoTimer); this.setState(this.initial(this.props.start ?? 'live')); this.leaveSplash(); }
+  }
+  componentWillUnmount() { clearTimeout(this.timer); clearTimeout(this.undoTimer); }
+
+  editSlip(e) { return { ...empty, id: 'edit', kind: 'edit', target: e.id, state: 'form', amount: e.amount.toFixed(2), date: e.date, time: th(e.time), payee: e.name, category: e.category, ref: e.ref || '', fromSlip: e.source === 'slip' }; }
+  remove(id, keep) {
+    clearTimeout(this.undoTimer);
+    this.setState((s) => { const at = s.entries.findIndex((e) => e.id === id); return { undo: { entry: s.entries[at], at, keep }, pending: s.pending + (keep ? 1 : 0), entries: s.entries.filter((e) => e.id !== id), screen: 'home', detail: null, sheet: null, notice: null }; });
+    this.undoTimer = setTimeout(() => this.setState({ undo: null }), 5000);
+  }
+  press(d) {
+    const p = this.state.pad, size = p.mode === 'code' ? 8 : 6, digits = (p.digits + d).slice(0, size);
+    if (digits.length < size) return this.setState({ pad: { ...p, digits, error: '' } });
+    const again = (error) => this.setState({ pad: { ...p, digits: '', error } });
+    if (p.mode === 'set') return this.setState({ pad: { mode: 'confirm', digits: '', first: digits, back: p.back, next: p.next } });
+    if (p.mode === 'confirm') return digits === p.first ? this.setState({ pad: { mode: 'note', digits: '', first: digits, back: p.back, next: p.next } }) : this.setState({ pad: { mode: 'set', digits: '', back: p.back, next: p.next, error: 'PIN ไม่ตรงกัน ตั้งใหม่อีกครั้ง' } });
+    if (p.mode === 'code') return digits === RECOVERY ? this.setState({ pad: { mode: 'set', digits: '', next: 'home' } }) : again('รหัสไม่ถูก ลองอีกครั้ง');
+    if (digits !== this.state.pin) return again('PIN ไม่ถูก ลองอีกครั้ง');
+    if (p.mode === 'off') return this.setState({ pin: null, bio: false, pad: null, screen: 'settings' });
+    if (p.mode === 'change') return this.setState({ pad: { mode: 'set', digits: '', back: 'settings' } });
+    return this.setState({ pad: null, screen: 'home' });
+  }
+
+  /* อ่านสลิป: ต้นแบบจำลองการรอ แล้วเติมผลทีละใบ ไม่มีการบันทึกเอง */
+  startReading(count) {
+    if (!this.state.consent) return this.setState({ screen: 'home', sheet: { type: 'consent', count } });
+    this.openSlips(count, 'wait');
+  }
+  openSlips(count, state) {
+    clearTimeout(this.timer);
+    this.setState({ screen: 'check', sheet: null, at: 0, saved: [], notice: null, undo: null, slips: Array.from({ length: count }, (_, i) => { const c = makeSlip(LIVE[i % LIVE.length], i, 'wait'); return state === 'wait' ? c : { ...empty, id: c.id, state: 'form', hand: true, image: c.image }; }) });
+    this.read();
+  }
+  read() {
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => {
+      const next = this.state.slips.find((c, i) => i >= this.state.at && c.state === 'wait'); if (!next) return;
+      this.setState((s) => ({ slips: s.slips.map((c) => { if (c.id !== next.id || c.state !== 'wait') return c; const old = s.entries.filter((e) => e.payee === c.payee).pop(); return { ...c, state: c.stop ? 'stop' : 'form', why: c.stop || '', category: old ? old.category : c.category }; }) }));
+      this.read();
+    }, 1400);
+  }
+  check(s) {
+    const c = s.slips[s.at]; if (!c) return { steps: [] };
+    const set = (p) => this.setState((x) => ({ slips: x.slips.map((y) => (y.id === c.id ? { ...y, ...p } : y)) }));
+    const edit = (f, extra) => (e) => { const v = e && e.target ? e.target.value : e, check = { ...c.check }, error = { ...c.error }; delete check[f]; delete error[f]; set({ [f]: f === 'time' ? formatTime(v) : v, check, error, ...extra }); };
+    const next = (entry) => this.setState((x) => {
+      const saved = entry ? [...x.saved, entry] : x.saved, entries = entry ? [...x.entries, entry] : x.entries;
+      if (x.at + 1 < x.slips.length) return { saved, entries, at: x.at + 1 };
+      return { entries, saved: [], slips: [], at: 0, screen: 'home', viewed: entry && entry.source === 'manual' ? x.viewed : TODAY, notice: saved.length ? savedNotice(saved) : null };
+    });
+    const editing = c.kind === 'edit', own = c.kind === 'manual' || editing, dup = findDup(c, s.entries), go = (WHY[c.why] || [])[2], n = s.slips.length;
+    const save = () => {
+      const error = {};
+      if (!(toNumber(c.amount) > 0)) error.amount = 'ใส่จำนวนเงินที่มากกว่า 0';
+      if (!c.date) error.date = 'เลือกวันที่';
+      if (c.self && !c.counts) error.counts = true;
+      if (Object.keys(error).length) return set({ error });
+      if (!editing) return next(toEntry(c, s.at));
+      const x = toEntry(c, 0); this.setState((y) => ({ screen: 'detail', slips: [], entries: y.entries.map((e) => (e.id === c.target ? { ...e, amount: x.amount, date: x.date, time: x.time, name: x.name, payee: x.payee, category: x.category, ref: x.ref } : e)) }));
+    };
+    const again = () => { this.setState((x) => ({ slips: x.slips.map((y) => (y.state === 'stop' && y.why === 'offline' ? { ...y, state: 'wait' } : y)) })); this.read(); };
+    const fresh = () => { set({ ...makeSlip('tea', 'new'), id: c.id }); this.read(); };
+    const choice = (v) => 'sd-btn body-strong ' + (c.counts === v ? 'count is-on' : c.error.counts ? 'count is-bad' : 'count');
+    return { ...c, title: editing ? 'แก้ไขรายการ' : own ? 'จดเอง' : 'ตรวจสลิป', isEdit: editing, isSlip: !own, isForm: c.state === 'form', isWait: c.state === 'wait', isStop: c.state === 'stop',
+      steps: s.slips.map((_, i) => ({ cls: i <= s.at ? 'step is-on' : 'step' })), stepText: own ? 'จดเอง' : 'ใบที่ ' + (s.at + 1) + ' จาก ' + n, slipClass: c.image && c.image.dark ? 'slip is-dark' : 'slip',
+      waitText: 'กำลังอ่านสลิป' + (n > 1 ? ' ' + (s.at + 1) + ' จาก ' + n : ''), stopTitle: (WHY[c.why] || [])[0], stopTip: (WHY[c.why] || [])[1], goRetake: go === 'retake', goPick: go === 'pick', goAgain: go === 'again',
+      retake: () => { this.setState((x) => ({ screen: 'camera', cam: { shots: 0, picked: 0, retake: false, torch: false, scene: 'ready', back: true } })); }, repick: fresh, again,
+      byHand: () => { set({ ...empty, id: c.id, image: c.image, state: 'form', hand: true }); }, zoom: () => this.setState({ sheet: { type: 'zoom', image: c.image, slip: c.id, angle: 0 } }),
+      dup: !!dup, dupText: dup ? dup.name + ' ' + money(dup.amount) + ' บาท ' + fullDate(dup.date) + (dup.time ? ' ' + th(dup.time) + ' น.' : '') : '', peek: () => this.setState({ sheet: { type: 'peek' } }),
+      setRef: edit('ref'), setAmount: edit('amount', { fee: '' }), setPayee: edit('payee'), setTime: edit('time'), setCategory: edit('category'), catName: 'cat-' + (this.props.start ?? 'live'),
+      amountNote: c.check.amount, amountError: c.error.amount, payeeNote: c.check.payee, timeNote: c.time.length === 5 && !goodTime(c.time) ? 'เวลาไม่ถูก เช่น 13.05' : c.check.time, timeClass: c.check.time ? 'picker body is-blank' : 'picker body', timeText: c.time ? th(c.time) + ' น.' : 'ไม่มี', timeAria: 'เวลา ' + (c.time ? th(c.time) + ' น.' : 'ไม่มี'), pickTime: () => { const [h, m] = (goodTime(c.time) ? th(c.time) : '12.00').split('.').map(Number); this.setState({ sheet: { type: 'wheel', slip: c.id, h, m } }); },
+      dateLabel: own && !c.fromSlip ? 'วันที่' : 'วันที่ในสลิป', dateText: c.date ? fullDate(c.date) : 'เลือกวันที่', dateNote: c.error.date || c.check.date, dateAria: 'วันที่ ' + (c.date ? fullDate(c.date) : 'ยังไม่เลือก'), dateClass: c.check.date ? 'picker body is-blank' : 'picker body',
+      pickDate: () => this.setState({ sheet: { type: 'calendar', month: (c.date || TODAY).slice(0, 7), slip: c.id } }),
+      noClass: choice('no'), yesClass: choice('yes'), isNo: c.counts === 'no', isYes: c.counts === 'yes', countNo: () => edit('counts')('no'), countYes: () => edit('counts')('yes'), countError: !!c.error.counts,
+      skipLabel: own ? 'ยกเลิก' : 'ไม่บันทึก', saveLabel: editing ? 'บันทึกการแก้ไข' : dup ? 'บันทึกอยู่ดี' : 'บันทึกรายจ่าย', skip: () => (editing ? this.setState({ screen: 'detail', slips: [] }) : next(null)), save,
+      close: () => {
+        const left = s.slips.slice(s.at), kept = left.filter((x) => x.why === 'offline' && x.state === 'stop').length;
+        if (kept === left.length) return this.setState({ screen: 'home', slips: [], at: 0, saved: [], pending: kept });
+        if (own && !editing && !c.amount && !c.payee) return next(null);
+        this.setState({ sheet: { type: 'discard' } });
+      } };
+  }
+  camera(s) {
+    const c = s.cam, set = (p) => this.setState((x) => ({ cam: { ...x.cam, ...p } })), lit = c.scene === 'dark' && c.torch;
+    const add = () => set(c.retake ? { retake: false } : { shots: c.shots + 1, picked: c.shots });
+    return { live: c.scene !== 'denied', denied: c.scene === 'denied', dim: c.scene === 'dark' && !c.torch, bright: c.scene !== 'dark' || c.torch, slipTop: c.scene === 'normal' ? '80%' : '47%', desk: c.scene === 'dark' && !c.torch ? '#0f1014' : '#6b5243',
+      help: { normal: 'วางสลิปให้อยู่ในกรอบ', ready: 'เห็นครบทั้งใบแล้ว กดถ่ายได้', dark: 'แสงน้อย ลองเปิดแฟลช' }[lit ? 'ready' : c.scene] || '', torch: c.torch, noTorch: !c.torch, flashLabel: c.torch ? 'ปิดแฟลช' : 'เปิดแฟลช', flash: () => set({ torch: !c.torch }),
+      allow: () => set({ scene: 'normal' }), shoot: add, add, has: c.shots > 0, doneLabel: 'ตรวจ ' + c.shots + ' ใบ',
+      note: c.retake ? 'กดถ่ายแทนใบที่ ' + (c.picked + 1) : 'ใบที่ ' + (c.picked + 1), retakeLabel: c.retake ? 'ไม่ถ่ายใหม่' : 'ถ่ายใหม่', retake: () => set({ retake: !c.retake }),
+      shots: Array.from({ length: c.shots }, (_, i) => ({ n: String(i + 1), on: i === c.picked, cls: i === c.picked ? 'slip shot is-on' : 'slip shot', label: 'ใบที่ ' + (i + 1), pick: () => set({ picked: i }) })),
+      done: () => { if (!c.back) return this.startReading(c.shots); this.setState((x) => ({ screen: 'check', slips: x.slips.map((y, i) => (i === x.at ? { ...makeSlip('tea', 'new'), id: y.id } : y)) })); this.read(); }, close: () => (c.back && !c.shots ? this.setState({ screen: 'check' }) : c.shots ? this.setState({ sheet: { type: 'camask' } }) : this.setState({ screen: 'home' })) };
+  }
+  summary(s) {
+    const p = s.sumP, at = s.sumAt, g = rangeOf(p, at), spent = sumWhere(s.entries, within(g)), prev = previous(p, at), old = s.entries.filter(within(prev)), diff = Math.round((spent - sumWhere(old, () => true)) * 100) / 100;
+    const dow = (k) => DAYS[parse(k).getUTCDay()], cut = prev.from === prev.to ? dow(prev.to) : dow(prev.from) + '–' + dow(prev.to);
+    const than = p === 'day' ? 'วันก่อนหน้า' : p === 'week' ? (prev.open && g.to !== TODAY ? ' ' + cut + ' สัปดาห์ก่อน' : 'สัปดาห์ก่อน') : prev.open ? 'ช่วงเดียวกันของเดือนก่อน' : 'เดือนก่อน';
+    const skipped = s.entries.filter((e) => e.excluded && within(g)(e)), skippedSum = skipped.reduce((a, e) => a + Math.round(e.amount * 100), 0) / 100;
+    const dayValue = (k) => (k > TODAY ? null : sumWhere(s.entries, (e) => e.date === k)), pick = s.sumPick && within(g)({ date: s.sumPick }) ? s.sumPick : p === 'day' ? at : within(g)({ date: TODAY }) ? TODAY : null;
+    const values = {};
+    if (p === 'month') for (let k = g.from; k <= g.to; k = shift(k, 1)) if (k <= TODAY) values[parse(k).getUTCDate()] = dayValue(k);
+    const cats = Object.keys(CATS).map((c) => ({ category: c, amount: sumWhere(s.entries, (e) => e.category === c && within(g)(e)) })).filter((c) => c.amount > 0);
+    const move = (k) => () => this.setState({ sumAt: within(rangeOf(p, k))({ date: TODAY }) || k > TODAY ? TODAY : k, sumPick: null });
+    const b = s.budgets.day, w = s.budgets.week, arrived = [], ahead = [], open = (k) => () => this.setState({ screen: 'home', viewed: k, notice: null });
+    if (p === 'week') for (let k = g.from; k <= g.to; k = shift(k, 1)) (k > TODAY ? ahead : arrived).push(k);
+    const over = b ? arrived.filter((k) => dayValue(k) > b) : [], extra = money(over.reduce((a, k) => a + dayValue(k) - b, 0)), left = arrived.length ? ahead.length : 0, name = (k) => FULL[parse(k).getUTCDay()];
+    const overText = over.length === 1 ? name(over[0]) + 'เกินงบ ' + extra + ' บาท' : over.length === 2 ? name(over[0]) + 'และ' + name(over[1]) + 'เกินงบรวม ' + extra + ' บาท' : over.length ? 'เกินงบ ' + over.length + ' วัน รวม ' + extra + ' บาท' : '';
+    const leftText = left && w ? 'อีก ' + left + ' วัน' + (spent < w ? 'มีงบเหลือ ' + money(w - spent) + ' บาท' : ' งบสัปดาห์หมดแล้ว') : '';
+    const days = arrived.slice().reverse().map((k) => { const n = s.entries.filter((e) => e.date === k).length, x = dayValue(k); return { label: dow(k) + ' ' + shortDate(k), count: n ? n + ' รายการ' : 'ไม่มีรายการ', over: b && x > b ? ' · เกินงบ ' + money(x - b) + ' บาท' : '', amount: money(x), open: open(k) }; });
+    return { ...budgetView(spent, s.budgets[p]), overText, leftText, tell: !!(overText || leftText), tellClass: overText ? 'tell is-over' : 'tell', days, noneText: ahead.length ? (ahead.length > 1 ? dow(ahead[0]) + '–' + dow(ahead[ahead.length - 1]) : dow(ahead[0])) + ' ยังไม่มีข้อมูล' : '', showPick: p !== 'week' && !!pick, meterLabel: 'งบ' + PERIOD[p] + 'ที่ใช้ไป', period: p, isWeek: p === 'week', isMonth: p === 'month' && cats.length > 0, setPeriod: (x) => this.setState({ sumP: x, sumPick: null }),
+      title: p === 'day' ? DAYS[parse(at).getUTCDay()] + ' ' + fullDate(at) : p === 'week' ? dow(g.from) + ' ' + (g.from.slice(0, 7) === g.to.slice(0, 7) ? parse(g.from).getUTCDate() : shortDate(g.from)) + ' – ' + dow(g.to) + ' ' + fullDate(g.to) : MONTHS[parse(at).getUTCMonth()] + ' ' + (parse(at).getUTCFullYear() + 543),
+      prev: move(shift(g.from, -1)), next: move(shift(g.to, 1)), atEnd: g.to >= TODAY,
+      compare: !old.length ? 'ไม่มีรายการใน' + than.trim() + 'ให้เทียบ' : diff === 0 ? 'เท่ากับ' + than : (diff > 0 ? 'มากกว่า' : 'น้อยกว่า') + than + ' ' + money(Math.abs(diff)) + ' บาท',
+      excludedText: skipped.length ? 'ไม่รวม ' + skipped.length + ' รายการที่ไม่นับเป็นรายจ่าย ' + money(skippedSum) + ' บาท' : '',
+      bars: [0, 1, 2, 3, 4, 5, 6].map((i) => { const k = shift(g.from, i); return { label: DAYS[parse(k).getUTCDay()], full: DAYS[parse(k).getUTCDay()] + ' ' + shortDate(k), value: p === 'week' ? dayValue(k) : null, current: k === TODAY }; }), dayBudget: s.budgets.day || undefined,
+      selected: pick ? daysBetween(g.from, pick) : undefined, pickBar: (i) => this.setState({ sumPick: shift(g.from, i) }), pickDay: (d) => this.setState({ sumPick: at.slice(0, 7) + '-' + pad(d) }),
+      year: parse(at).getUTCFullYear(), monthNo: parse(at).getUTCMonth() + 1, values, todayNo: at.slice(0, 7) === TODAY.slice(0, 7) ? Number(TODAY.slice(8)) : 0,
+      hasPick: !!pick, pickText: pick ? shortDate(pick) + ' ใช้ ' + money(dayValue(pick)) + ' บาท' : '', openDay: () => this.setState({ screen: 'home', viewed: pick, notice: null }), cats, hasCats: p !== 'week' && cats.length > 0, noCats: p !== 'week' && cats.length === 0 };
+  }
+  renderVals() {
+    const s = this.state, look = s.look || this.props.theme || 'light', v = s.viewed, isToday = v === TODAY, t = totalsFor(s.entries, v), sheet = s.sheet || {};
+    const setBudget = (p) => () => this.setState({ sheet: { type: 'budget', period: p, text: s.budgets[p] ? String(s.budgets[p]) : '' } });
+    const close = () => this.setState({ sheet: null });
+    const from = weekStart(v), to = shift(from, 6);
+    const weekLabel = from === weekStart(TODAY) ? 'สัปดาห์นี้' : (from.slice(0, 7) === to.slice(0, 7) ? parse(from).getUTCDate() : shortDate(from)) + '–' + shortDate(to);
+    const period = (p, label) => ({ ...budgetView(t[p], s.budgets[p]), label, meterLabel: 'งบ' + PERIOD[p] + 'ที่ใช้ไป', set: setBudget(p) });
+    const rows = s.entries.filter((e) => e.date === v).sort((a, b) => (b.time || '').localeCompare(a.time || '')).map((e) => ({ ...e, time: th(e.time), counted: !e.excluded, excluded: !!e.excluded, amountText: money(e.amount), open: () => this.setState({ screen: 'detail', detail: e.id, undo: null }) }));
+
+    const calKey = sheet.type === 'calendar' ? sheet.month : TODAY.slice(0, 7), [cy, cm] = calKey.split('-').map(Number), calValues = {};
+    for (let d = 1; d <= new Date(Date.UTC(cy, cm, 0)).getUTCDate(); d++) { const k = calKey + '-' + pad(d); if (k <= TODAY) calValues[d] = sumWhere(s.entries, (e) => e.date === k); }
+    const calMove = (n) => () => { const d = new Date(Date.UTC(cy, cm - 1 + n, 1)); this.setState({ sheet: { ...sheet, month: key(d).slice(0, 7) } }); };
+    const calSelect = (d) => { const k = calKey + '-' + pad(d); if (k > TODAY) return; this.setState((x) => sheet.slip ? { sheet: null, slips: x.slips.map((c) => c.id === sheet.slip ? { ...c, date: k, check: { ...c.check, date: undefined }, error: { ...c.error, date: undefined } } : c) } : { sheet: null, viewed: k }); };
+
+    const total = s.slips.length, ck = this.check(s), dupEntry = s.slips[s.at] ? findDup(s.slips[s.at], s.entries) : null;
+    const img = sheet.image || {}, padState = s.pad || {}, digitsNow = padState.digits || '', e = s.entries.find((x) => x.id === s.detail);
+    return {
+      theme: look, height: this.props.height ?? '844px', yes: true, small: 16, big: 24, huge: 32,
+      isSplash: s.screen === 'splash', isDark: look === 'dark', isLight: look !== 'dark', themes: [['', 'ตามเครื่อง'], ['light', 'สว่าง'], ['dark', 'มืด']].map(([v, label]) => ({ label, on: (s.look ?? (this.props.theme === 'dark' ? 'dark' : '')) === v, cls: (s.look ?? (this.props.theme === 'dark' ? 'dark' : '')) === v ? 'body is-on' : 'body', pick: () => this.setState({ look: v }) })),
+      isWelcome: s.screen === 'welcome', welcomeBudget: setBudget('day'), isCamera: s.screen === 'camera', cam: this.camera(s), camAskOpen: sheet.type === 'camask', camAskTitle: 'ทิ้งรูป ' + s.cam.shots + ' ใบ?', camDiscard: () => this.setState((x) => ({ screen: x.cam.back ? 'check' : 'home', sheet: null })),
+      openCamera: () => { clearTimeout(this.timer); this.setState({ screen: 'camera', notice: null, undo: null, cam: { shots: 0, picked: 0, retake: false, torch: false, scene: 'normal' } }); this.timer = setTimeout(() => this.setState((x) => (x.cam.scene === 'normal' ? { cam: { ...x.cam, scene: 'ready' } } : {})), 1500); },
+      isHome: s.screen === 'home', isCheck: s.screen === 'check' && total > 0, ck, isDetail: s.screen === 'detail' && !!e,
+      hasNotice: !!s.notice, noticeTitle: s.notice ? s.notice.title : '', noticeText: s.notice ? s.notice.text : '', noticeDate: !!(s.notice && s.notice.date), noticeSee: s.notice && s.notice.date ? 'ดูวันที่ ' + shortDate(s.notice.date) : '', seeNotice: () => this.setState({ viewed: s.notice.date, notice: null }),
+      hasPending: s.pending > 0, pendingText: 'สลิปรออ่าน ' + s.pending + ' ใบ', resume: () => { const n = s.pending; this.setState({ pending: 0 }); this.startReading(n); }, dropPending: () => this.setState({ pending: 0 }),
+      consentOpen: sheet.type === 'consent', consentYes: () => { this.setState({ consent: true }); this.openSlips(sheet.count, 'wait'); }, consentNo: () => this.openSlips(sheet.count, 'form'),
+      consented: s.consent, stopClaude: () => this.setState({ consent: false }), claudeText: s.consent ? 'รูปสลิปที่เพิ่มใหม่จะถูกส่งให้ Claude อ่าน' : 'แอปจะถามก่อนส่งรูปสลิปให้ Claude อ่าน',
+      peekOpen: sheet.type === 'peek' && !!dupEntry, peekRows: dupEntry ? [['ชื่อ', dupEntry.name], ['ยอด', money(dupEntry.amount) + ' บาท'], ['วันที่', DAYS[parse(dupEntry.date).getUTCDay()] + ' ' + fullDate(dupEntry.date)], ['เวลา', dupEntry.time ? th(dupEntry.time) + ' น.' : 'ไม่มี'], ['หมวด', CATS[dupEntry.category]], ['เลขอ้างอิง', dupEntry.ref || 'ไม่มี']].map(([label, value]) => ({ label, value })) : [], closeNotice: () => this.setState({ notice: null }),
+      heading: (isToday ? 'วันนี้' : shortDate(v) + ' ') + 'ใช้ไปเท่าไหร่', dateLabel: DAYS[parse(v).getUTCDay()] + ' ' + fullDate(v), dateAria: 'เลือกวันที่ ตอนนี้ ' + fullDate(v), isToday, notToday: !isToday,
+      prevDay: () => this.setState({ viewed: shift(v, -1) }), nextDay: () => { if (v < TODAY) this.setState({ viewed: shift(v, 1) }); }, goToday: () => this.setState({ viewed: TODAY }),
+      openCalendar: () => this.setState({ sheet: { type: 'calendar', month: v.slice(0, 7) } }),
+      day: { ...budgetView(t.day, s.budgets.day), set: setBudget('day') },
+      periods: [period('week', weekLabel), period('month', v.slice(0, 7) === TODAY.slice(0, 7) ? 'เดือนนี้' : MONTHS[parse(v).getUTCMonth()])],
+      rows, hasRows: rows.length > 0, noRows: rows.length === 0, listTitle: isToday ? 'รายการวันนี้' : 'รายการ ' + shortDate(v), emptyTitle: isToday ? 'วันนี้ยังไม่มีรายจ่าย' : shortDate(v) + ' ไม่มีรายจ่าย',
+      pickSlips: () => this.startReading(3),
+      writeOwn: () => this.setState({ screen: 'check', notice: null, undo: null, at: 0, saved: [], slips: [{ ...empty, id: 'own', kind: 'manual', state: 'form', date: v }] }),
+      tab: (id) => { if (id === 'summary') this.setState({ screen: 'summary', sumAt: v, sumPick: null, undo: null, notice: null }); else this.setState({ screen: id === 'budget' ? 'budget' : 'home', undo: null, notice: null }); },
+      isSummary: s.screen === 'summary', isBudget: s.screen === 'budget', switchName: 'period-' + (this.props.start ?? 'live'), sum: s.screen === 'summary' ? this.summary(s) : { bars: [], cats: [], values: {}, year: 2026, monthNo: 12 },
+      budgets: ['day', 'week', 'month'].map((p) => { const spent = totalsFor(s.entries, TODAY)[p], b = s.budgets[p], left = daysBetween(TODAY, rangeOf(p, TODAY).to); return { ...budgetView(spent, b), title: 'งบ' + PERIOD[p], meterLabel: 'งบ' + PERIOD[p] + 'ที่ใช้ไป', editLabel: 'แก้งบ' + PERIOD[p], set: setBudget(p), pace: b && left > 0 && spent < b ? 'อีก ' + left + ' วัน ใช้ได้เฉลี่ยวันละ ' + money(Math.floor((b - spent) / left * 100) / 100) + ' บาท' : '' }; }),
+
+      discardOpen: sheet.type === 'discard', discardTitle: ck.isEdit ? 'ออกโดยไม่บันทึก?' : ck.isSlip ? 'ออกโดยไม่บันทึก ' + (total - s.at) + ' ใบ?' : 'ออกโดยไม่บันทึก?', discardText: ck.isSlip ? (s.saved.length ? 'บันทึกไปแล้ว ' + s.saved.length + ' รายการ ใบที่เหลือต้องเพิ่มใหม่' : 'ต้องเพิ่มสลิปใหม่อีกครั้ง') : 'ข้อมูลที่กรอกไว้จะหายไป', discardStay: ck.isSlip ? 'ตรวจต่อ' : 'กรอกต่อ',
+      discard: () => { clearTimeout(this.timer); this.setState((x) => ({ screen: ck.isEdit ? 'detail' : 'home', slips: [], at: 0, saved: [], sheet: null, notice: x.saved.length ? savedNotice(x.saved) : null })); }, closeSheet: close,
+
+      replay: () => this.setState({ screen: 'welcome' }), goHome: () => this.setState({ screen: 'home', detail: null }), goBack: () => this.setState({ screen: s.back || 'home', detail: null }),
+      dt: e ? { category: e.category, name: e.name, meta: CATS[e.category] + ' · ' + (e.source === 'slip' ? 'จากสลิป' : 'จดเอง'), amount: money(e.amount), hasSlip: !!e.image, noSlip: !e.image, openSlip: () => this.setState({ sheet: { type: 'zoom', image: { ...e.image, blurPayee: false, blurDate: false } } }),
+        facts: [[e.source === 'slip' ? 'วันที่ในสลิป' : 'วันที่', DAYS[parse(e.date).getUTCDay()] + ' ' + fullDate(e.date)], ['เวลา', e.time ? th(e.time) + ' น.' : 'ไม่มี'], ['เลขอ้างอิง', e.ref || 'ไม่มี']].map(([label, value]) => ({ label, value })) } : {},
+      attachSlip: () => this.setState((x) => ({ entries: x.entries.map((y) => (y.id === e.id ? { ...y, image: imageOf(y) } : y)) })),
+      detailExcluded: !!(e && e.excluded), toggleDetail: () => this.setState((x) => ({ entries: x.entries.map((y) => (y.id === e.id ? { ...y, excluded: !y.excluded } : y)) })),
+      editDetail: () => this.setState({ screen: 'check', at: 0, saved: [], slips: [this.editSlip(e)] }),
+      askDelete: () => this.setState({ sheet: { type: 'delete', drop: true } }), deleteOpen: sheet.type === 'delete' && !!e, deleteText: e ? e.name + ' ' + money(e.amount) + ' บาท' : '', dropImage: !!sheet.drop, toggleDrop: () => this.setState({ sheet: { ...sheet, drop: !sheet.drop } }), confirmDelete: () => this.remove(e.id, !!e.image && !sheet.drop),
+      hasUndo: !!s.undo, undoName: s.undo ? s.undo.entry.name : '',
+      undoDelete: () => { clearTimeout(this.undoTimer); this.setState((x) => { const entries = x.entries.slice(); entries.splice(x.undo.at, 0, x.undo.entry); return { entries, undo: null, pending: x.pending - (x.undo.keep ? 1 : 0) }; }); },
+
+      openSettings: () => this.setState({ screen: 'settings', notice: null, undo: null }), isSettings: s.screen === 'settings', hasPin: !!s.pin, noPin: !s.pin, bio: s.bio,
+      bioNote: s.pin ? 'ใช้แทนการใส่ PIN' : 'ตั้ง PIN ก่อนจึงเปิดได้',
+      togglePin: () => this.setState({ screen: 'pin', pad: { mode: s.pin ? 'off' : 'set', digits: '', back: 'settings' } }), toggleBio: () => { if (s.pin) this.setState({ bio: !s.bio }); },
+      changePin: () => this.setState({ screen: 'pin', pad: { mode: 'change', digits: '', back: 'settings' } }), lockNow: () => this.setState({ screen: 'pin', pad: { mode: 'unlock', digits: '' } }),
+      isPin: s.screen === 'pin' && !!s.pad && !['note', 'forgot'].includes(s.pad.mode), isNote: s.screen === 'pin' && padState.mode === 'note', isForgot: s.screen === 'pin' && padState.mode === 'forgot',
+      recoveryText: RECOVERY.slice(0, 4) + ' ' + RECOVERY.slice(4), noteCancel: !!padState.back, noted: () => this.setState({ pin: padState.first, pad: null, screen: padState.next || 'settings' }),
+      pinCanCancel: !!padState.back || padState.mode === 'code', cancelPin: () => (padState.mode === 'code' ? this.setState({ pad: { mode: 'unlock', digits: '' } }) : this.setState({ screen: 'settings', pad: null })),
+      enterCode: () => this.setState({ pad: { mode: 'code', digits: '' } }), backToPin: () => this.setState({ pad: { mode: 'unlock', digits: '' } }), askWipe: () => this.setState({ sheet: { type: 'wipe' } }), wipeOpen: sheet.type === 'wipe', wipe: () => this.setState({ ...this.initial('empty'), entries: [], budgets: { day: null, week: null, month: null }, pin: null, bio: false, pad: null, screen: 'welcome' }),
+      pinTitle: { set: 'ตั้ง PIN 6 หลัก', confirm: 'ใส่ PIN อีกครั้ง', off: 'ใส่ PIN เพื่อปิดล็อก', change: 'ใส่ PIN เดิม', unlock: 'ใส่ PIN', code: 'ใส่รหัสกู้คืน 8 หลัก' }[padState.mode] || '', pinNote: padState.error || (padState.mode === 'unlock' ? 'สลิปวันนี้ล็อกอยู่' : ''), pinNoteClass: padState.error ? 'label t-over' : 'label sd-muted',
+      pinCount: 'ใส่แล้ว ' + digitsNow.length + ' จาก ' + (padState.mode === 'code' ? 8 : 6) + ' หลัก', pinDots: Array.from({ length: padState.mode === 'code' ? 8 : 6 }, (_, i) => ({ cls: i < digitsNow.length ? 'pin-dot is-on' : 'pin-dot' })), pinKeys: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => ({ n: String(k), press: () => this.press(String(k)) })), pinZero: () => this.press('0'), pinBack: () => this.setState({ pad: { ...padState, digits: digitsNow.slice(0, -1), error: '' } }),
+      pinForgot: padState.mode === 'unlock', openForgot: () => this.setState({ pad: { mode: 'forgot', digits: '' } }), useDeviceCode: () => this.setState({ pad: { mode: 'set', digits: '', next: 'home' } }),
+      pinBio: padState.mode === 'unlock' && s.bio, useBio: () => this.setState({ pad: null, screen: 'home' }),
+
+      wheelOpen: sheet.type === 'wheel', wheelHours: ring(24, sheet.h, (h) => this.setState({ sheet: { ...sheet, h } })), wheelMinutes: ring(60, sheet.m, (m) => this.setState({ sheet: { ...sheet, m } })),
+      wheelOk: () => this.setState((x) => ({ sheet: null, slips: x.slips.map((c) => (c.id === sheet.slip ? { ...c, time: pad(sheet.h) + '.' + pad(sheet.m), check: { ...c.check, time: undefined }, error: { ...c.error, time: undefined } } : c)) })),
+      wheelClear: () => this.setState((x) => ({ sheet: null, slips: x.slips.map((c) => (c.id === sheet.slip ? { ...c, time: '', check: { ...c.check, time: undefined } } : c)) })),
+      calendarOpen: sheet.type === 'calendar', calMonth: MONTHS[cm - 1] + ' ' + (cy + 543), calYear: cy, calMonthNo: cm, calValues, calToday: calKey === TODAY.slice(0, 7) ? Number(TODAY.slice(8)) : 0, calBudget: s.budgets.day || 1e9,
+      calClass: s.budgets.day ? 'cal' : 'cal nolegend', calAtEnd: calKey >= TODAY.slice(0, 7), calPrev: calMove(-1), calNext: calMove(1), calSelect, calHint: sheet.slip ? (ck.isSlip ? 'เลือกวันที่บนสลิป' : 'เลือกวันที่') : 'กำลังดู ' + DAYS[parse(v).getUTCDay()] + ' ' + fullDate(v),
+      budgetOpen: sheet.type === 'budget', budgetTitle: s.screen === 'welcome' ? 'ตั้งงบรายวัน' : (s.budgets[sheet.period] ? 'แก้งบ' : 'ตั้งงบ') + (PERIOD[sheet.period] || ''), budgetExists: s.screen !== 'welcome' && !!s.budgets[sheet.period], clearBudget: () => this.setState({ budgets: { ...s.budgets, [sheet.period]: null }, sheet: null }),
+      budgetHint: s.budgets.day && sheet.period === 'week' ? 'งบวัน 7 วันรวม ' + whole(s.budgets.day * 7) + ' บาท' : s.budgets.day && sheet.period === 'month' ? 'งบวันทั้งเดือนรวม ' + whole(s.budgets.day * parse(lastOf(TODAY)).getUTCDate()) + ' บาท' : undefined, budgetError: sheet.type === 'budget' && sheet.text && !(toNumber(sheet.text) > 0) ? 'ใส่ตัวเลขที่มากกว่า 0' : undefined, budgetText: sheet.text || '', budgetInvalid: !(toNumber(sheet.text) > 0),
+      setBudgetText: (ev) => { const text = ev.target.value; this.setState((x) => ({ sheet: { ...x.sheet, text } })); },
+      saveBudget: () => { const b = toNumber(sheet.text); if (b > 0) this.setState({ budgets: { ...s.budgets, [sheet.period]: b }, sheet: null, screen: s.screen === 'welcome' ? 'home' : s.screen }); },
+      zoomOpen: sheet.type === 'zoom', zoomAngle: (sheet.angle || 0) + 'deg', zoomTurn: !!sheet.slip, zoomTurned: !!sheet.angle && s.consent, turn: () => this.setState({ sheet: { ...sheet, angle: (sheet.angle || 0) + 90 } }), readTurned: () => { this.setState((x) => ({ sheet: null, slips: x.slips.map((c) => (c.id === sheet.slip ? { ...c, state: 'wait' } : c)) })); this.read(); }, zoomPaper: img.dark ? '#3a3c45' : '#ffffff', zoomInk: img.dark ? '#83868f' : '#15182b', zoomRef: img.ref || 'ไม่มี', zoomAmount: img.amount || '', zoomPayee: img.payee || '', zoomDate: img.date ? fullDate(img.date) + (img.time ? ' ' + th(img.time) + ' น.' : '') : '',
+      zoomPayeeBlur: img.blurPayee && !img.dark ? 'blur(1.6px)' : 'none', zoomDateBlur: img.blurDate && !img.dark ? 'blur(1.6px)' : 'none'
+    };
+  }
+}
+</script>
+</body>
+</html>

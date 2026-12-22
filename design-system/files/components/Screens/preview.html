@@ -1,0 +1,16 @@
+<!-- @dsCard group="หน้าจอตัวอย่าง" height=900 width=1580 page -->
+<!doctype html><html lang="th"><head><meta charset="utf-8"><style>.g{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}.c{flex:0 1 344px;min-width:0;display:grid;gap:16px}.g{flex-wrap:nowrap;gap:28px}.g>section{flex:0 0 360px}.cap{padding:0 0 8px}.phone{height:800px;display:flex;flex-direction:column;border:1px solid var(--line-strong);border-radius:var(--radius-lg);overflow:hidden;background:var(--ground)}.scr{flex:1;display:grid;align-content:start;gap:20px;padding:20px 16px;overflow:auto}</style></head><body><div id="r"></div>
+<script>(function(){var S=window.SlipToday,h=React.createElement,useState=React.useState;
+var B=[['จ.','จันทร์ 14 ธ.ค.',385],['อ.','อังคาร 15 ธ.ค.',612],['พ.','พุธ 16 ธ.ค.',298],['พฤ.','พฤหัสบดี 17 ธ.ค.',417.5],['ศ.','ศุกร์ 18 ธ.ค.',null],['ส.','เสาร์ 19 ธ.ค.',null],['อา.','อาทิตย์ 20 ธ.ค.',null]];
+var WEEK=B.map(function(x,i){return {label:x[0],full:x[1],value:x[2],current:i===3}});
+var MONTH={};[355,420,290,780,1240,865,340,410,0,525,690,1020,455,385,612,298,417.5].forEach(function(v,i){MONTH[i+1]=v});
+var CATS=[['food',3480],['goods',1862.5],['bills',1599],['travel',1215],['other',526],['health',420]].map(function(x){return {category:x[0],amount:x[1]}});
+var ROWS=[['ซูเปอร์มาร์เก็ตปากซอย','goods','18:20',245.5,'slip'],['ข้าวมันไก่','food','12:41',60,'slip'],['กาแฟเย็น','food','09:05',65,'slip'],['รถไฟฟ้า','travel','08:32',47,'manual']];
+
+function Phone(p){return h('section',null,h('p',{className:'label sd-muted cap'},p.cap),h('div',{className:'phone'},h('div',{className:'scr'},p.children),h(S.TabBar,{value:p.tab})))}
+function App(){return h('div',{className:'g'},
+ h(Phone,{cap:'วัน',tab:'today'},h('h2',{className:'title'},'วันนี้ใช้ไปเท่าไหร่'),h(S.SpendTotal,{label:'พฤ. 17 ธ.ค. 2569',amount:417.5,budget:500}),h(S.SlipDropzone,{compact:true,title:'เพิ่มสลิปวันนี้'}),h(S.DayGroup,{date:'4 รายการ',total:417.5},ROWS.map(function(r,i){return h(S.ExpenseRow,{key:i,name:r[0],category:r[1],time:r[2],amount:r[3],source:r[4]})}))),
+ h(Phone,{cap:'สัปดาห์',tab:'summary'},h(S.PeriodSwitch,{name:'p1',value:'week'}),h(S.SpendTotal,{label:'จ. 14 – อา. 20 ธ.ค. 2569',amount:1712.5,budget:3500,note:'มากกว่า จ.–พฤ. สัปดาห์ก่อน 437.50 บาท'}),h(S.SpendBars,{data:WEEK,budget:500}),h(S.Notice,{tone:'over',title:'อังคารเกินงบ 112.00 บาท'},'อีก 3 วันมีงบเหลือ 1,787.50 บาท')),
+ h(Phone,{cap:'เดือน',tab:'summary'},h(S.PeriodSwitch,{name:'p2',value:'month'}),h(S.SpendTotal,{label:'ธันวาคม 2569',amount:9102.5,budget:15000}),h(S.MonthCalendar,{year:2026,month:12,values:MONTH,today:17,budget:500})),
+ h(Phone,{cap:'ตรวจสลิปก่อนบันทึก',tab:'today'},h(S.SlipReview,{slip:{amount:245.5,to:'ซูเปอร์มาร์เก็ตปากซอย',date:'17 ธ.ค. 2569',time:'18:20',category:'goods',ref:'ตัวอย่าง 0417',check:{to:'ชื่อร้านอ่านไม่ชัด เทียบกับสลิปอีกครั้ง'}}})))}
+ReactDOM.createRoot(document.getElementById('r')).render(h(App));})();</script></body></html>

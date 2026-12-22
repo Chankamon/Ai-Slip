@@ -1,0 +1,22 @@
+@font-face{font-family:'Bai Jamjuree';src:url(../fonts/BaiJamjuree-thai-600.woff2);font-weight:600;unicode-range:U+0E01-0E5B, U+200C-200D, U+25CC}
+@font-face{font-family:'Bai Jamjuree';src:url(../fonts/BaiJamjuree-latin-600.woff2);font-weight:600;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Bai Jamjuree';src:url(../fonts/BaiJamjuree-thai-700.woff2);font-weight:700;unicode-range:U+0E01-0E5B, U+200C-200D, U+25CC}
+@font-face{font-family:'Bai Jamjuree';src:url(../fonts/BaiJamjuree-latin-700.woff2);font-weight:700;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans Thai Looped';src:url(../fonts/IBMPlexSansThaiLooped-thai-400.woff2);font-weight:400;unicode-range:U+0E01-0E5B, U+200C-200D, U+25CC}
+@font-face{font-family:'IBM Plex Sans Thai Looped';src:url(../fonts/IBMPlexSansThaiLooped-latin-400.woff2);font-weight:400;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans Thai Looped';src:url(../fonts/IBMPlexSansThaiLooped-thai-500.woff2);font-weight:500;unicode-range:U+0E01-0E5B, U+200C-200D, U+25CC}
+@font-face{font-family:'IBM Plex Sans Thai Looped';src:url(../fonts/IBMPlexSansThaiLooped-latin-500.woff2);font-weight:500;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans Thai Looped';src:url(../fonts/IBMPlexSansThaiLooped-thai-600.woff2);font-weight:600;unicode-range:U+0E01-0E5B, U+200C-200D, U+25CC}
+@font-face{font-family:'IBM Plex Sans Thai Looped';src:url(../fonts/IBMPlexSansThaiLooped-latin-600.woff2);font-weight:600;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--ground:#f3f3f0;--surface:#ffffff;--surface-sunken:#e8e8e3;--line:#d8d8d2;--line-strong:#7b7e88;--ink:#15182b;--ink-muted:#555969;--brand:#1d3fbf;--on-brand:#ffffff;--brand-soft:#e0e7ff;--highlight:#ffe24a;--on-highlight:#15182b;--over:#b4232a;--on-over:#ffffff;--over-soft:#fde6e4;--near:#c85a00;--near-ink:#9a4300;--focus:#1d3fbf;--cat-food:#b36b00;--cat-travel:#0e84a8;--cat-goods:#7a5cd6;--cat-bills:#c9357f;--cat-health:#136f3a;--cat-other:#676b79;--on-cat:#ffffff;--heat-1:#e0e7ff;--heat-2:#adc0fa;--heat-3:#4a69d9;--heat-4:#1d3fbf;--shadow-lift:0 2px 4px #15182b14, 0 10px 24px -6px #15182b2e;}
+[data-theme=dark]{--ground:#11131c;--surface:#1b1e2b;--surface-sunken:#282c3d;--line:#363b50;--line-strong:#868ca5;--ink:#f1f2f7;--ink-muted:#b0b5c6;--brand:#9db5ff;--on-brand:#0e1533;--brand-soft:#27315c;--highlight:#ffe24a;--on-highlight:#15182b;--over:#ff9a92;--on-over:#3a0c0f;--over-soft:#4a1f23;--near:#ff9d4d;--near-ink:#ffb27a;--focus:#ffe24a;--cat-food:#d08a1c;--cat-travel:#1a9cc4;--cat-goods:#9b84f0;--cat-bills:#e0609f;--cat-health:#2fa765;--cat-other:#9297a8;--on-cat:#11131c;--heat-1:#27315c;--heat-2:#3e4f97;--heat-3:#7f98ee;--heat-4:#bccbff;--shadow-lift:0 10px 24px -6px #000000b3;}
+:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-full:9999px;--control:48px;--target-min:44px;--font-display:"Bai Jamjuree", "Noto Sans Thai", system-ui, sans-serif;--font-text:"IBM Plex Sans Thai Looped", "Noto Sans Thai Looped", system-ui, sans-serif;}
+.amount-hero{font-family:var(--font-display);font-size:52px;line-height:64px;font-weight:700}
+.amount-lg{font-family:var(--font-display);font-size:28px;line-height:40px;font-weight:600}
+.amount-md{font-family:var(--font-text);font-size:17px;line-height:26px;font-weight:600}
+.title{font-family:var(--font-display);font-size:28px;line-height:42px;font-weight:700}
+.heading{font-family:var(--font-display);font-size:20px;line-height:32px;font-weight:600}
+.body{font-family:var(--font-text);font-size:16px;line-height:28px;font-weight:400}
+.body-strong{font-family:var(--font-text);font-size:16px;line-height:28px;font-weight:600}
+.label{font-family:var(--font-text);font-size:14px;line-height:24px;font-weight:500}
+.caption{font-family:var(--font-text);font-size:14px;line-height:22px;font-weight:400}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>สลิปวันนี้</title>
+<meta name="claude:search" content="แอปมือถือภาษาไทยสำหรับเก็บสลิปและดูรายจ่ายรายวัน แสดงยอดที่ใช้วันนี้บนแถบเหลือง เทียบกับงบวัน สัปดาห์ และเดือน เลื่อนดูวันก่อนหน้าได้ หน้าตาเป็นพื้นเทาอ่อน การ์ดขาว ปุ่มน้ำเงิน เรียกอีกอย่างว่า expense tracker, spending tracker หรือแอปจดรายจ่าย">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1D3FBF">
+<link rel="icon" href="logo/app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script>
+/* ก่อนวาดหน้าจอ: ข้ามหน้าแรกถ้าเคยเปิดแล้ว ซ่อนข้อมูลถ้าล็อกไว้ และเลือกธีม */
+(function () {
+  var get = function (k) { try { return localStorage.getItem('slip-today:' + k); } catch (e) { return null; } }, root = document.documentElement, dark = window.matchMedia('(prefers-color-scheme: dark)');
+  if (get('seen')) root.classList.add('seen');
+  if (get('lock')) root.classList.add('locked');
+  window.slipTheme = function () {
+    var t = get('theme') || (dark.matches ? 'dark' : 'light'); root.dataset.theme = t;
+    document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#11131c' : '#F3F3F0';
+  };
+  window.slipTheme(); if (dark.addEventListener) dark.addEventListener('change', window.slipTheme);
+})();
+</script>
+</head>
+<body>
+
+<section class="app welcome" id="welcome" aria-label="เปิดแอปครั้งแรก">
+  <div class="hero">
+    <p class="brand">สลิปวันนี้</p>
+    <svg class="slip" viewBox="0 0 270 350" aria-hidden="true">
+      <g transform="rotate(-6 135 175)">
+        <path d="M45 22a10 10 0 0 1 10-10h160a10 10 0 0 1 10 10v300l-15-15-15 15-15-15-15 15-15-15-15 15-15-15-15 15-15-15-15 15-15-15-15 15z" fill="#fff" stroke="#D8D8D2" stroke-width="1.5" stroke-linejoin="round"/>
+        <g fill="#15182B"><rect x="65" y="36" width="74" height="12" rx="6"/></g>
+        <g fill="#D8D8D2">
+          <rect x="65" y="68" width="92" height="9" rx="4.5"/><rect x="177" y="68" width="28" height="9" rx="4.5"/>
+          <rect x="65" y="92" width="66" height="9" rx="4.5"/><rect x="177" y="92" width="28" height="9" rx="4.5"/>
+          <rect x="65" y="116" width="80" height="9" rx="4.5"/><rect x="185" y="116" width="20" height="9" rx="4.5"/>
+          <rect x="65" y="236" width="104" height="9" rx="4.5"/><rect x="65" y="260" width="70" height="9" rx="4.5"/>
+        </g>
+        <rect x="16" y="146" width="238" height="68" rx="6" fill="#FFE24A"/>
+        <text x="135" y="198" text-anchor="middle" fill="#15182B" font-family="'Bai Jamjuree', sans-serif" font-size="52" font-weight="700">417.50</text>
+      </g>
+    </svg>
+  </div>
+  <div class="pitch">
+    <h1>รู้ทุกวันว่าใช้ไปเท่าไหร่</h1>
+    <p>เลือกสลิปจากเครื่อง แอปอ่านยอดให้<br>คุณตรวจแล้วบันทึก</p>
+    <div class="actions">
+      <button class="btn primary" data-do="start-budget">ตั้งงบรายวัน</button>
+      <button class="btn text" data-do="start">เริ่มเก็บสลิปเลย</button>
+    </div>
+  </div>
+</section>
+
+<div class="app" id="app" hidden>
+  <main id="view" tabindex="-1"></main>
+  <div id="toast" role="status" hidden><span id="toast-text"></span><button data-do="undo">เลิกทำ</button></div>
+  <nav id="tabs" aria-label="เมนูหลัก"></nav>
+</div>
+
+<dialog id="budget" aria-labelledby="budget-title">
+  <form method="dialog" id="budget-form" novalidate>
+    <h2 id="budget-title"></h2>
+    <label for="budget-input" id="budget-label"></label>
+    <div class="field"><input id="budget-input" inputmode="decimal" autocomplete="off" aria-describedby="budget-note"><span>บาท</span></div>
+    <p class="small muted" id="budget-hint"></p>
+    <p class="note" id="budget-note" role="alert"></p>
+    <div class="pair">
+      <button type="button" class="btn" data-do="close-budget">ยกเลิก</button>
+      <button type="submit" class="btn primary">บันทึกงบ</button>
+    </div>
+    <button type="button" class="btn text redtext" id="budget-clear" data-do="clear-budget">เอางบนี้ออก</button>
+  </form>
+</dialog>
+
+<section id="camera" aria-label="ถ่ายสลิป" tabindex="-1" hidden>
+  <header>
+    <button class="icon" data-cam="close" aria-label="ปิดกล้อง"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <h2>ถ่ายสลิป</h2>
+    <button class="icon" id="cam-flash" data-cam="flash"></button>
+  </header>
+  <div class="finder">
+    <div id="cam-live">
+      <video id="cam-video" autoplay muted playsinline></video>
+      <div class="aim"><div id="cam-frame"><i></i><i></i><i></i><i></i></div><p id="cam-help" aria-live="polite"></p></div>
+    </div>
+    <div id="cam-stop" role="status" hidden></div>
+  </div>
+  <div id="cam-tray" hidden>
+    <div id="cam-thumbs"></div>
+    <div class="redo"><span class="small" id="cam-note" aria-live="polite"></span><button class="btn ghost" id="cam-retake" data-cam="retake">ถ่ายใหม่</button></div>
+  </div>
+  <footer>
+    <button class="btn bare" data-cam="pick">เลือกรูป</button>
+    <button id="cam-shoot" data-cam="shoot"></button>
+    <button class="btn" id="cam-done" data-cam="done" hidden></button>
+  </footer>
+  <input type="file" id="cam-file" accept="image/*" multiple hidden>
+  <input type="file" id="cam-native" accept="image/*" capture="environment" hidden>
+  <dialog id="cam-ask" aria-labelledby="cam-ask-title">
+    <h2 id="cam-ask-title"></h2>
+    <p>รูปที่ถ่ายไว้ยังไม่ได้ตรวจและบันทึก</p>
+    <div class="pair"><button class="btn danger" data-cam="discard">ทิ้งรูป</button><button class="btn" data-cam="stay">ถ่ายต่อ</button></div>
+  </dialog>
+</section>
+<dialog id="wheel" aria-labelledby="wheel-title"></dialog>
+<dialog id="calendar" aria-label="เลือกวันที่"></dialog>
+<dialog id="pad" tabindex="-1"></dialog>
+<dialog id="ask" aria-labelledby="ask-title"></dialog>
+<dialog id="peek" aria-labelledby="peek-title"></dialog>
+<dialog id="zoom" aria-label="รูปสลิป"><form method="dialog"><button type="button" class="btn" id="zoom-turn" data-do="turn">หมุนรูป</button><button type="button" class="btn primary" id="zoom-read" data-do="read-turned" hidden>อ่านใหม่</button><button class="btn">ปิด</button></form><div id="zoom-view" tabindex="0"></div></dialog>
+<input type="file" id="slip-file" accept="image/*,application/pdf" multiple hidden>
+
+<!-- ข้อมูลตัวอย่าง: ลบบรรทัดถัดไปบรรทัดเดียว แอปจะเริ่มว่างและใช้วันที่จริง -->
+<script src="sample-data.js"></script>
+<script src="camera.js"></script>
+<script src="prompt.js"></script>
+<script src="reader.js"></script>
+<script src="review.js"></script>
+<script src="summary.js"></script>
+<script src="detail.js"></script>
+<script src="settings.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

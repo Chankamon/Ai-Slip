@@ -406,3 +406,13 @@ dialog .pair{gap:8px;margin-top:8px}
 .col:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .col button{display:block;width:100%;height:44px;padding:0;border:0;background:none;scroll-snap-align:center;color:var(--muted);font:inherit;cursor:pointer}
 .col [aria-selected]{color:var(--ink)}
+/* Claude API key ในตั้งค่า */
+.goodtext{color:var(--cat-health);font-weight:600}
+.badbox{border:2px solid var(--over)}
+.keyline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;letter-spacing:.02em}
+#key-form label{font-weight:600}
+#key-form .box>input{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px}
+#key-form .btn.primary{justify-self:stretch}
+#key-about{display:grid;gap:8px}
+#key-about a{color:var(--brand);font-weight:600}

@@ -117,15 +117,42 @@ async function viaServer(pages, today, signal) {
     return parseJson(String(body.text || ''));
   };
 }
+/* คีย์ของผู้ใช้เอง: เก็บในเครื่องนี้ และส่งตรงไปที่ api.anthropic.com เท่านั้น */
+const MODEL = 'claude-sonnet-5-5', API = 'https://api.anthropic.com/v1/';
+const userKey = () => { try { return localStorage.getItem('slip-today:apikey') || ''; } catch (e) { return ''; } };
+const headers = (key) => ({ 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' });
+const why = async (res) => {
+  if (res.status === 401 || res.status === 403) return 'bad_key';
+  if (res.status === 429 || res.status === 529) return 'rate_limited';
+  const b = await res.json().catch(() => null), m = String(b && b.error && b.error.message || '');
+  return /credit|billing|balance/i.test(m) ? 'no_credit' : 'other';
+};
+async function checkKey(key, signal) { // ดูรายชื่อรุ่น ไม่เสียค่าใช้จ่าย
+  let res; try { res = await fetch(API + 'models?limit=1', { headers: headers(key), signal }); } catch (e) { return 'offline'; }
+  return res.ok ? 'ok' : why(res);
+}
+async function viaKey(pages, today, signal, key) {
+  const images = await Promise.all((await forReading(pages, 6)).map(base64));
+  return async (retry) => {
+    let res; try {
+      res = await fetch(API + 'messages', { method: 'POST', signal, headers: headers(key),
+        body: JSON.stringify({ model: MODEL, max_tokens: 8000, messages: [{ role: 'user', content: [...images.map((data) => ({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data } })), { type: 'text', text: slipPrompt(today, images.length, retry) }] }] }) });
+    } catch (e) { throw fail(signal.aborted ? 'cancelled' : 'offline'); }
+    if (!res.ok) throw fail(await why(res));
+    const a = await res.json().catch(() => null); if (!a) throw fail('other');
+    if (a.stop_reason === 'refusal') throw fail('refused');
+    return parseJson((a.content || []).filter((c) => c.type === 'text').map((c) => c.text).join(''));
+  };
+}
 async function read(pages, today, signal) {
   if (navigator.onLine === false) throw fail('offline');
   try {
-    const ask = await (hosted ? viaClaude : viaServer)(pages, today, signal); if (signal.aborted) throw fail('cancelled');
+    const key = hosted ? '' : userKey(), ask = await (hosted ? viaClaude : key ? viaKey : viaServer)(pages, today, signal, key); if (signal.aborted) throw fail('cancelled');
     const once = async (retry) => { try { return await ask(retry); } catch (e) { if (e && e.code === 'invalid_json') return null; throw e; } };
     let r = await once(false);
     if (!wellFormed(r)) r = await once(true) || r; // ลองใหม่ครั้งเดียว ถ้ายังผิด ช่องที่ผิดจะถูกเว้นว่าง
     return normalize(r, today);
   } catch (e) { throw navigator.onLine === false && !signal.aborted ? fail('offline') : e; }
 }
-window.SlipReader = { prepare: (blob, isPdf) => isPdf ? pdf(blob) : photo(blob), read, turn, hosted, wellFormed, normalize };
+window.SlipReader = { prepare: (blob, isPdf) => isPdf ? pdf(blob) : photo(blob), read, turn, hosted, wellFormed, normalize, checkKey, userKey, MODEL };
 }

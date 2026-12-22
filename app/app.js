@@ -214,7 +214,7 @@ function drawCalendar() {
 async function startReview(list) {
   let ok = flag('claude') === '1';
   if (!ok) {
-    ok = await ask('ส่งรูปไปอ่านที่ Claude?', [`รูปสลิปจะถูกส่ง${SlipReader.hosted ? 'ผ่าน claude.ai ' : 'ผ่านเซิร์ฟเวอร์ของแอป '}ไปอ่านที่ Claude ซึ่งเป็นบริการ AI ของบริษัท Anthropic ในรูปอาจมีชื่อและเลขบัญชีบางส่วน`, 'รายการและรูปที่บันทึกแล้วเก็บในเครื่องนี้เท่านั้น' + (SlipReader.hosted ? ' การอ่านใช้โควตา Claude ของคุณ' : '')], 'ยินยอมให้อ่าน', 'จดเอง');
+    ok = await ask('ส่งรูปไปอ่านที่ Claude?', [`รูปสลิปจะถูกส่ง${SlipReader.hosted ? 'ผ่าน claude.ai ' : SlipReader.userKey() ? 'ตรงจากเครื่องนี้ด้วยคีย์ของคุณ ' : 'ผ่านเซิร์ฟเวอร์ของแอป '}ไปอ่านที่ Claude ซึ่งเป็นบริการ AI ของบริษัท Anthropic ในรูปอาจมีชื่อและเลขบัญชีบางส่วน`, 'รายการและรูปที่บันทึกแล้วเก็บในเครื่องนี้เท่านั้น' + (SlipReader.hosted ? ' การอ่านใช้โควตา Claude ของคุณ' : SlipReader.userKey() ? ' ค่าอ่านคิดกับบัญชี Claude API ของคุณ' : '')], 'ยินยอมให้อ่าน', 'จดเอง');
     if (ok) flag('claude', '1');
   }
   ui.notice = null; ui.screen = 'review'; review.open(list, ok); draw(true);
@@ -292,7 +292,7 @@ $('slip-file').addEventListener('change', (ev) => {
 });
 $('view').addEventListener('input', review.edit);
 $('view').addEventListener('change', (ev) => { if (ui.screen === 'summary') summary.change(ev); else if (ui.screen === 'detail') detail.change(ev); else if (ui.screen === 'settings') settings.change(ev); else review.recheck(ev); });
-$('view').addEventListener('submit', review.submit);
+$('view').addEventListener('submit', (ev) => ui.screen === 'settings' ? settings.saveKey(ev) : review.submit(ev));
 $('calendar').addEventListener('click', (ev) => { if (ev.target === $('calendar')) $('calendar').close(); });
 $('budget').addEventListener('click', (ev) => { if (ev.target === $('budget')) $('budget').close(); });
 $('budget').addEventListener('close', () => { ui.sheet = null; });

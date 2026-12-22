@@ -137,3 +137,10 @@ main::-webkit-scrollbar{display:none}
 .col{position:relative;height:220px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask:linear-gradient(#0000,#000 32%,#000 68%,#0000);mask:linear-gradient(#0000,#000 32%,#000 68%,#0000)}
 .col button{display:block;width:100%;height:44px;padding:0;border:0;background:none;scroll-snap-align:start;color:var(--ink-muted);font:inherit;cursor:pointer}
 .col .is-on{color:var(--ink)}
+/* Claude API key ในตั้งค่า (ตรงกับแอป) */
+.keycard{display:grid;gap:var(--space-3);padding:var(--space-4);border-radius:var(--radius-lg);background:var(--surface)}
+.keyline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.keymono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;letter-spacing:.02em}
+.keygood{color:var(--cat-health);font-weight:600}
+.keylink{color:var(--brand);font-weight:600}
+.keycard #api-key{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px}

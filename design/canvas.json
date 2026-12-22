@@ -153,8 +153,8 @@
    "x": 3910,
    "y": 4140,
    "w": 390,
-   "h": 1086,
-   "title": "ตั้งค่า"
+   "h": 1502,
+   "title": "ตั้งค่า (ยังไม่มีคีย์)"
   },
   "Pin-Set.dc.html": {
    "x": 4380,
@@ -286,7 +286,7 @@
    "x": 3440,
    "y": 7650,
    "w": 390,
-   "h": 1086,
+   "h": 1502,
    "title": "ตั้งค่า"
   },
   "Splash.dc.html": {
@@ -449,6 +449,20 @@
    "w": 390,
    "h": 844,
    "title": "ใส่รหัสกู้คืน"
+  },
+  "Settings-KeyError.dc.html": {
+   "x": 6260,
+   "y": 4140,
+   "w": 390,
+   "h": 900,
+   "title": "ใส่คีย์ผิด (คีย์ OpenAI)"
+  },
+  "Settings-KeySaved.dc.html": {
+   "x": 6730,
+   "y": 4140,
+   "w": 390,
+   "h": 900,
+   "title": "บันทึก Claude API key แล้ว"
   }
  },
  "order": [
@@ -493,6 +507,8 @@
   "Home-Undo.dc.html",
   "Home-Excluded.dc.html",
   "Settings.dc.html",
+  "Settings-KeyError.dc.html",
+  "Settings-KeySaved.dc.html",
   "Pin-Set.dc.html",
   "Pin-Recovery.dc.html",
   "Pin-Code.dc.html",
@@ -537,7 +553,7 @@
    "y": 3880,
    "text": "C–E. สลิปซ้ำ รายละเอียด และตั้งค่า",
    "kind": "title1",
-   "maxW": 4620,
+   "maxW": 6500,
    "w": 240
   },
   "row-d": {

@@ -425,6 +425,28 @@ body{margin:0}
       <h1 class="title" style="margin: 0">ตั้งค่า</h1>
     </div>
     <section style="display: flex; flex-direction: column; gap: var(--space-2)">
+      <h2 class="heading" style="margin: 0">อ่านสลิปด้วย Claude</h2>
+      <sc-if value="{{noKey}}" hint-placeholder-val="{{true}}">
+        <form class="keycard" onSubmit="{{saveKey}}" novalidate>
+          <x-import component-from-global-scope="SlipToday.TextField" id="api-key" label="Claude API key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" value="{{keyDraft}}" on-change="{{setKeyDraft}}" error="{{keyError}}"></x-import>
+          <p class="caption sd-muted" style="margin: 0">ใช้รุ่น Claude Sonnet 5.5 อ่านรูปสลิป · คีย์เก็บในเครื่องนี้ และส่งไปที่ api.anthropic.com เท่านั้น · ค่าอ่านคิดกับบัญชีของคุณ ควรตั้งวงเงินใน Claude Console</p>
+          <p class="caption sd-muted" style="margin: 0">ยังไม่มีคีย์ สร้างได้ที่ <a class="keylink" href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a> ถ้าไม่ใส่ แอปยังใช้ได้ แต่ต้องจดยอดเอง</p>
+          <x-import component-from-global-scope="SlipToday.Button" variant="primary" block="{{yes}}" on-click="{{saveKey}}">บันทึกคีย์</x-import>
+        </form>
+      </sc-if>
+      <sc-if value="{{hasKey}}" hint-placeholder-val="{{false}}">
+        <div class="keycard">
+          <p class="keyline" style="margin: 0"><span class="body">Claude API key</span><b class="keymono">{{keyTail}}</b></p>
+          <sc-if value="{{keyNote}}" hint-placeholder-val="{{false}}"><p class="{{keyNoteClass}}" role="status" style="margin: 0">{{keyNote}}</p></sc-if>
+          <p class="caption sd-muted" style="margin: 0">ใช้รุ่น Claude Sonnet 5.5 อ่านรูปสลิป · คีย์เก็บในเครื่องนี้ และส่งไปที่ api.anthropic.com เท่านั้น · ค่าอ่านคิดกับบัญชีของคุณ ควรตั้งวงเงินใน Claude Console</p>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)">
+            <x-import component-from-global-scope="SlipToday.Button" variant="secondary" block="{{yes}}" on-click="{{testKey}}">ตรวจคีย์</x-import>
+            <button type="button" class="textbtn body-strong" style="color: var(--over)" onClick="{{dropKey}}">ลบคีย์</button>
+          </div>
+        </div>
+      </sc-if>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: var(--space-2)">
       <h2 class="heading" style="margin: 0">ล็อกแอป</h2>
       <div style="display: flex; flex-direction: column; padding: var(--space-1) var(--space-4); border-radius: var(--radius-lg); background: var(--surface)">
         <label class="switch">
@@ -450,11 +472,11 @@ body{margin:0}
     <section style="display: flex; flex-direction: column; gap: var(--space-2)">
       <h2 class="heading" style="margin: 0">ข้อมูลเก็บที่ไหน</h2>
       <div class="body" style="display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface)">
-        <p style="margin: 0"><strong>เก็บในเครื่องนี้เท่านั้น</strong> ทั้งรายการ รูปสลิป งบ และ PIN</p>
+        <p style="margin: 0"><strong>เก็บในเครื่องนี้เท่านั้น</strong> ทั้งรายการ รูปสลิป งบ PIN และ API key</p>
         <p style="margin: 0">{{claudeText}}</p>
         <sc-if value="{{consented}}" hint-placeholder-val="{{false}}"><div><x-import component-from-global-scope="SlipToday.Button" variant="secondary" on-click="{{stopClaude}}">เลิกส่งรูปให้ Claude</x-import></div></sc-if>
         <p style="margin: 0">ถ้าลบแอป ล้างข้อมูลเบราว์เซอร์ เปลี่ยนเครื่อง หรือเครื่องหาย ข้อมูลจะหายไปด้วยและ<span style="white-space: nowrap">กู้คืนไม่ได้</span></p>
-        <p style="margin: 0">PIN กันคนอื่นเปิดแอปดู แต่ไม่ได้เข้ารหัสข้อมูลในเครื่อง</p>
+        <p style="margin: 0">PIN กันคนอื่นเปิดแอปดู แต่ไม่ได้เข้ารหัสข้อมูลในเครื่อง ถ้าใส่ API key ไว้ ควรตั้ง PIN และอย่าใส่คีย์ในเครื่องที่ใช้ร่วมกับคนอื่น</p>
         <p style="margin: 0">การสแกนใบหน้าหรือลายนิ้วมือใช้ระบบของเครื่อง แอปไม่ได้เก็บใบหน้าหรือลายนิ้วมือ</p>
       </div>
     </section>
@@ -637,7 +659,7 @@ body{margin:0}
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"start":{"editor":"enum","options":["live","splash","welcome","welcomebudget","camera","camready","camshots","camdark","camdenied","camask","normal","near","over","empty","nobudget","pastday","calendar","consent","reading","review","blank","selftransfer","unreadable","notslip","multiple","offline","pending","write","saved","duplicate","dupview","detail","manualdetail","edit","delete","undo","excluded","settings","pin","recovery","lock","forgot","code","sumday","sumweek","sumweekpast","summonth","sumempty","budget","budgetover","budgetedit","budgetnone"],"default":"live"},"height":{"editor":null,"default":"844px"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"start":{"editor":"enum","options":["live","splash","welcome","welcomebudget","camera","camready","camshots","camdark","camdenied","camask","normal","near","over","empty","nobudget","pastday","calendar","consent","reading","review","blank","selftransfer","unreadable","notslip","multiple","offline","pending","write","saved","duplicate","dupview","detail","manualdetail","edit","delete","undo","excluded","settings","apikeybad","apikeysaved","pin","recovery","lock","forgot","code","sumday","sumweek","sumweekpast","summonth","sumempty","budget","budgetover","budgetedit","budgetnone"],"default":"live"},"height":{"editor":null,"default":"844px"},"$preview":{"width":390,"height":844}}'>
 const TODAY = '2026-12-17';
 const MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 const SHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
@@ -766,7 +788,7 @@ class Component extends DCLogic {
     this.state = this.initial(props.start ?? 'live');
   }
   initial(start) {
-    const all = seedEntries(), s = { screen: 'home', viewed: TODAY, entries: all, budgets: { day: 500, week: 3500, month: 15000 }, sheet: null, notice: null, slips: [], at: 0, saved: [], pending: 0, consent: start !== 'live', detail: null, undo: null, cam: { shots: 0, picked: 0, retake: false, torch: false, scene: 'normal' }, sumP: 'week', sumAt: TODAY, sumPick: null, pin: null, bio: false, pad: null };
+    const all = seedEntries(), s = { screen: 'home', viewed: TODAY, entries: all, budgets: { day: 500, week: 3500, month: 15000 }, sheet: null, notice: null, slips: [], at: 0, saved: [], pending: 0, consent: start !== 'live', detail: null, undo: null, cam: { shots: 0, picked: 0, retake: false, torch: false, scene: 'normal' }, sumP: 'week', sumAt: TODAY, sumPick: null, pin: null, bio: false, pad: null, apiKey: null, keyDraft: '', keyError: '', keyNote: '' };
     const today = (e) => e.date === TODAY;
     if (start === 'normal') s.entries = all.filter((e) => !today(e) || e.amount !== 245.5);
     if (start === 'over') s.entries = [...all, { id: 'x1', date: TODAY, name: 'ข้าวเย็นกับเพื่อน', payee: 'ข้าวเย็นกับเพื่อน', category: 'food', time: '19.40', amount: 240, source: 'slip' }];
@@ -799,6 +821,8 @@ class Component extends DCLogic {
     if (start === 'undo') { s.entries = all.filter((e) => e !== first); s.undo = { entry: first, at: all.indexOf(first) }; }
     if (start === 'excluded') s.entries = all.map((e) => (e === first ? { ...e, excluded: true } : e));
     if (start === 'settings') { s.screen = 'settings'; s.pin = '000000'; s.bio = true; }
+    if (start === 'apikeybad') { s.screen = 'settings'; s.keyDraft = 'sk-proj-Hx8q2Lm0Vb7cT4nR9wZ1'; s.keyError = 'นี่เป็นคีย์ของ OpenAI แอปนี้ใช้คีย์ของ Claude ซึ่งขึ้นต้นด้วย sk-ant-'; }
+    if (start === 'apikeysaved') { s.screen = 'settings'; s.apiKey = 'sk-ant-api03-demo-key-for-design-only-WXYZ'; s.keyNote = 'คีย์ใช้ได้ พร้อมอ่านสลิป'; }
     if (start === 'pin') { s.screen = 'pin'; s.pad = { mode: 'set', digits: '12', back: 'settings' }; }
     if (start.startsWith('welcome')) s.screen = 'welcome';
     if (start === 'welcomebudget') s.sheet = { type: 'budget', period: 'day', text: '500' };
@@ -995,6 +1019,14 @@ class Component extends DCLogic {
       hasUndo: !!s.undo, undoName: s.undo ? s.undo.entry.name : '',
       undoDelete: () => { clearTimeout(this.undoTimer); this.setState((x) => { const entries = x.entries.slice(); entries.splice(x.undo.at, 0, x.undo.entry); return { entries, undo: null, pending: x.pending - (x.undo.keep ? 1 : 0) }; }); },
 
+      noKey: !s.apiKey, hasKey: !!s.apiKey, keyDraft: s.keyDraft, keyError: s.keyError || undefined, keyTail: s.apiKey ? 'sk-ant-•••• ' + s.apiKey.slice(-4) : '', keyNote: s.keyNote,
+      keyNoteClass: 'caption ' + (/ใช้ได้/.test(s.keyNote) ? 'keygood' : /ไม่ถูกต้อง/.test(s.keyNote) ? 'sd-over' : 'sd-muted'),
+      setKeyDraft: (e) => this.setState({ keyDraft: e && e.target ? e.target.value : e, keyError: '' }),
+      saveKey: (e) => { if (e && e.preventDefault) e.preventDefault(); const v = String(s.keyDraft || '').trim();
+        const err = !v ? 'ใส่คีย์ก่อน' : /^sk-(proj-|svcacct-)?(?!ant-)/.test(v) ? 'นี่เป็นคีย์ของ OpenAI แอปนี้ใช้คีย์ของ Claude ซึ่งขึ้นต้นด้วย sk-ant-' : !/^sk-ant-[A-Za-z0-9_-]{20,}$/.test(v) ? 'คีย์ของ Claude ขึ้นต้นด้วย sk-ant- ตรวจว่าคัดลอกมาครบ' : '';
+        this.setState(err ? { keyError: err } : { apiKey: v, keyDraft: '', keyError: '', keyNote: 'คีย์ใช้ได้ พร้อมอ่านสลิป' }); },
+      testKey: () => this.setState({ keyNote: 'คีย์ใช้ได้ พร้อมอ่านสลิป' }),
+      dropKey: () => this.setState({ apiKey: null, keyNote: '', keyError: '' }),
       openSettings: () => this.setState({ screen: 'settings', notice: null, undo: null }), isSettings: s.screen === 'settings', hasPin: !!s.pin, noPin: !s.pin, bio: s.bio,
       bioNote: s.pin ? 'ใช้แทนการใส่ PIN' : 'ตั้ง PIN ก่อนจึงเปิดได้',
       togglePin: () => this.setState({ screen: 'pin', pad: { mode: s.pin ? 'off' : 'set', digits: '', back: 'settings' } }), toggleBio: () => { if (s.pin) this.setState({ bio: !s.bio }); },

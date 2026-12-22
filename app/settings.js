@@ -42,18 +42,58 @@ function create(app) {
   /* ---------- หน้าตั้งค่า ---------- */
   let st = null, clock = 0, left = 0, bioOk = false; bioReady.then((v) => { bioOk = v; if (app.screen() === 'settings') draw(); if (v && st && st.mode === 'unlock' && !st.digits) { paint(); useBio(); } });
   const THEMES = [['', 'ตามเครื่อง'], ['light', 'สว่าง'], ['dark', 'มืด']];
+  /* ---------- Claude API key ของผู้ใช้ (ไม่แสดงเมื่อเปิดผ่าน claude.ai เพราะใช้บัญชี Claude อยู่แล้ว) ---------- */
+  let keyNote = null, keyBusy = false, keyDraft = ''; // { tone: 'good' | 'bad' | 'muted', text }
+  const SAID = { ok: ['good', 'คีย์ใช้ได้ พร้อมอ่านสลิป'], bad_key: ['bad', 'คีย์ไม่ถูกต้อง หมดอายุ หรือถูกลบแล้ว'], rate_limited: ['muted', 'Claude ไม่ว่างตอนนี้ ลองตรวจอีกครั้งภายหลัง'], offline: ['muted', 'ตรวจคีย์ไม่ได้ตอนนี้ ตรวจอินเทอร์เน็ตแล้วลองใหม่'], other: ['muted', 'ตรวจคีย์ไม่ได้ตอนนี้ ลองใหม่ภายหลัง'] };
+  const tail = (k) => 'sk-ant-•••• ' + k.slice(-4);
+  function keyView() {
+    if (SlipReader.hosted) return '';
+    const k = SlipReader.userKey(), note = keyNote ? `<p class="small ${keyNote.tone === 'bad' ? 'redtext' : keyNote.tone === 'good' ? 'goodtext' : 'muted'}" id="key-note" role="status">${keyNote.text}</p>` : '<p id="key-note" role="status" hidden></p>';
+    const about = `<p class="small muted">ใช้รุ่น Claude Sonnet 5.5 อ่านรูปสลิป · คีย์เก็บในเครื่องนี้ และส่งไปที่ api.anthropic.com เท่านั้น · ค่าอ่านคิดกับบัญชีของคุณ ควรตั้งวงเงินใน Claude Console</p>`;
+    if (k) return `<section class="group"><h2>อ่านสลิปด้วย Claude</h2><div class="card words"><p class="keyline"><span>Claude API key</span><b class="mono">${tail(k)}</b></p>${note}${about}
+      <div class="pair"><button class="btn" data-do="key-test"${keyBusy ? ' disabled' : ''}>${keyBusy ? 'กำลังตรวจ…' : 'ตรวจคีย์'}</button><button class="btn text redtext" data-do="key-drop">ลบคีย์</button></div></div></section>`;
+    return `<section class="group"><h2>อ่านสลิปด้วย Claude</h2><form class="card words" id="key-form" novalidate><label for="api-key">Claude API key</label>
+      <div class="box${keyNote && keyNote.tone === 'bad' ? ' badbox' : ''}"><input id="api-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" value="${keyDraft.replace(/[&"<>]/g, (c) => `&#${c.charCodeAt(0)};`)}" placeholder="sk-ant-…" aria-describedby="key-note key-about"${keyBusy ? ' disabled' : ''}></div>${note}
+      <div id="key-about">${about}<p class="small muted">ยังไม่มีคีย์ สร้างได้ที่ <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a> ถ้าไม่ใส่ แอปยังใช้ได้ แต่ต้องจดยอดเอง</p></div>
+      <button class="btn primary" type="submit"${keyBusy ? ' disabled' : ''}>${keyBusy ? 'กำลังตรวจคีย์…' : 'บันทึกคีย์'}</button></form></section>`;
+  }
+  async function saveKey(ev) {
+    ev.preventDefault(); if (keyBusy) return;
+    const v = $('api-key').value.trim(); keyDraft = v;
+    if (!v) keyNote = { tone: 'bad', text: 'ใส่คีย์ก่อน' };
+    else if (/^sk-(proj-|svcacct-)?(?!ant-)/.test(v)) keyNote = { tone: 'bad', text: 'นี่เป็นคีย์ของ OpenAI แอปนี้ใช้คีย์ของ Claude ซึ่งขึ้นต้นด้วย sk-ant-' };
+    else if (!/^sk-ant-[A-Za-z0-9_-]{20,}$/.test(v)) keyNote = { tone: 'bad', text: 'คีย์ของ Claude ขึ้นต้นด้วย sk-ant- ตรวจว่าคัดลอกมาครบ' };
+    else {
+      keyBusy = true; keyNote = null; draw();
+      const r = await SlipReader.checkKey(v);
+      keyBusy = false;
+      if (r === 'bad_key') keyNote = { tone: 'bad', text: SAID.bad_key[1] + ' ยังไม่ได้บันทึก' };
+      else { app.flag('apikey', v); keyDraft = ''; keyNote = r === 'ok' ? { tone: 'good', text: SAID.ok[1] } : { tone: 'muted', text: 'บันทึกแล้ว แต่' + SAID[r][1].replace('ตรวจคีย์', 'ยังตรวจคีย์') }; }
+    }
+    draw(); const f = $('api-key') || document.querySelector('[data-do=key-test]'); if (f) f.focus();
+  }
+  async function testKey() {
+    keyBusy = true; keyNote = null; draw();
+    const r = await SlipReader.checkKey(SlipReader.userKey()); keyBusy = false;
+    keyNote = { tone: SAID[r][0], text: SAID[r][1] }; draw(); const b = document.querySelector('[data-do=key-test]'); if (b) b.focus();
+  }
+  async function dropKey() {
+    if (!await app.ask('ลบคีย์ออกจากเครื่องนี้?', 'หลังลบ แอปจะอ่านสลิปไม่ได้จนกว่าจะใส่คีย์ใหม่ คีย์ยังใช้ได้ในบัญชี Claude ของคุณ ถ้าคิดว่าคีย์หลุด ให้ลบใน Claude Console ด้วย', 'ลบคีย์', 'ยกเลิก', true)) return;
+    app.flag('apikey', ''); keyNote = { tone: 'muted', text: 'ลบคีย์แล้ว' }; draw(); const i = $('api-key'); if (i) i.focus();
+  }
   function settingsView() {
     const lock = read(), on = flag('claude') === '1', theme = flag('theme') || '';
     const flip = (id, title, note, checked, off) => `<label class="flip"><span>${title}<small>${note}</small></span><input type="checkbox" role="switch" id="${id}"${checked ? ' checked' : ''}${off ? ' disabled' : ''}></label>`;
     return `<div class="back"><button class="icon" data-do="go" data-arg="today" aria-label="กลับหน้าวันนี้">${icon('chevron-left')}</button><h1>ตั้งค่า</h1></div>
+    ${keyView()}
     <section class="group"><h2>ล็อกแอป</h2><div class="card">${flip('set-pin', 'ล็อกด้วย PIN', can ? 'ถามรหัส 6 หลักทุกครั้งที่เปิดแอป' : 'ใช้ได้เมื่อเปิดแอปผ่าน https', !!lock, !can)}
       ${flip('set-bio', 'สแกนใบหน้าหรือลายนิ้วมือ', !bioOk ? 'หน้านี้หรือเครื่องนี้ใช้ไม่ได้' : lock ? 'ใช้แทนการใส่ PIN' : 'ตั้ง PIN ก่อนจึงเปิดได้', !!(lock && lock.bio && bioOk), !lock || !bioOk)}</div>
       ${lock ? '<div class="pair ends"><button class="btn" data-do="change-pin">เปลี่ยน PIN</button><button class="btn" data-do="lock-now">ล็อกตอนนี้</button></div>' : ''}</section>
     <section class="group"><h2 id="theme-name">ธีม</h2><fieldset class="switch" aria-labelledby="theme-name">${THEMES.map(([v, t]) => `<label><input type="radio" name="theme" value="${v}"${v === theme ? ' checked' : ''}><span>${t}</span></label>`).join('')}</fieldset></section>
-    <section class="group"><h2>ข้อมูลเก็บที่ไหน</h2><div class="card words"><p><strong>เก็บในเครื่องนี้เท่านั้น</strong> ทั้งรายการ รูปสลิป งบ และ PIN</p>
+    <section class="group"><h2>ข้อมูลเก็บที่ไหน</h2><div class="card words"><p><strong>เก็บในเครื่องนี้เท่านั้น</strong> ทั้งรายการ รูปสลิป งบ PIN${SlipReader.hosted ? '' : ' และ API key'}</p>
       <p>${on ? 'รูปสลิปที่เพิ่มใหม่จะถูกส่งให้ Claude อ่าน' : 'แอปจะถามก่อนส่งรูปสลิปให้ Claude อ่าน'}</p>${on ? '<button class="btn" data-do="stop-claude">เลิกส่งรูปให้ Claude</button>' : ''}
       <p>ถ้าลบแอป ล้างข้อมูลเบราว์เซอร์ เปลี่ยนเครื่อง หรือเครื่องหาย ข้อมูลจะหายไปด้วยและ<span class="nb">กู้คืนไม่ได้</span></p>
-      <p>PIN กันคนอื่นเปิดแอปดู แต่ไม่ได้เข้ารหัสข้อมูลในเครื่อง</p>
+      <p>PIN กันคนอื่นเปิดแอปดู แต่ไม่ได้เข้ารหัสข้อมูลในเครื่อง${SlipReader.hosted ? '' : ' ถ้าใส่ API key ไว้ ควรตั้ง PIN และอย่าใส่คีย์ในเครื่องที่ใช้ร่วมกับคนอื่น'}</p>
       <p>การสแกนใบหน้าหรือลายนิ้วมือใช้ระบบของเครื่อง แอปไม่ได้เก็บใบหน้าหรือลายนิ้วมือ</p></div></section>
     ${app.sample() ? '<section class="group"><h2>ข้อมูลตัวอย่าง</h2><button class="btn" data-do="drop-sample">ลบข้อมูลตัวอย่าง เริ่มใช้จริง</button></section>' : ''}
     <button class="btn text" data-do="replay">ดูหน้าเปิดแอปครั้งแรกอีกครั้ง</button>
@@ -143,7 +183,7 @@ function create(app) {
   const lockNow = () => { if (read() && !must()) { document.documentElement.classList.add('locked'); open('unlock', true); } };
   /* ออกจากแอปเกิน 1 นาทีแล้วกลับมา ให้ใส่ PIN ใหม่ */
   document.addEventListener('visibilitychange', () => { if (document.hidden) left = Date.now(); else if (left && Date.now() - left > 60000) lockNow(); });
-  return { budgetView, settingsView, change, lockNow, act: { 'change-pin': () => open('change'), 'lock-now': lockNow } };
+  return { budgetView, settingsView, change, lockNow, act: { 'change-pin': () => open('change'), 'lock-now': lockNow, 'key-test': testKey, 'key-drop': dropKey }, saveKey };
 }
 window.SlipSettings = { create };
 }

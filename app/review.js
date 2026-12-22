@@ -15,9 +15,11 @@ const WHY = {
   refused: ['Claude อ่านรูปนี้ให้ไม่ได้', 'ดูจากรูปแล้วจดเองได้'],
   rate_limited: ['ใช้ Claude ถึงขีดจำกัดแล้ว', 'รอสักพักแล้วอ่านอีกครั้ง หรือจดเอง', 'read-again'],
   session_expired: ['ต้องเข้าสู่ระบบ Claude ใหม่', 'เข้าสู่ระบบแล้วอ่านอีกครั้ง หรือจดเอง', 'read-again'],
+  bad_key: ['คีย์ Claude ใช้ไม่ได้', 'คีย์อาจผิด หมดอายุ หรือถูกลบ แก้ได้ในหน้าตั้งค่า หรือจดเอง'],
+  no_credit: ['เครดิต Claude API หมด', 'เติมเครดิตใน Claude Console แล้วอ่านอีกครั้ง หรือจดเอง', 'read-again'],
   other: ['อ่านไม่สำเร็จ', 'การเชื่อมต่ออาจมีปัญหา อ่านอีกครั้งหรือจดเอง', 'read-again']
 };
-const AGAIN = ['rate_limited', 'session_expired', 'offline', 'other'];
+const AGAIN = ['rate_limited', 'session_expired', 'offline', 'other', 'no_credit'];
 const BUTTON = { retake: ['camera', 'ถ่ายใหม่'], repick: ['upload', 'เลือกรูปอื่น'], 'read-again': ['', 'ลองใหม่'] };
 const OFF = ['unavailable', 'not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed', 'images_unavailable'];
 
@@ -52,7 +54,7 @@ function create(app) {
         if (s !== cur() && cur().state === 'stop') app.draw();
         return;
       }
-      if (OFF.includes(code)) { off = 'ให้ Claude อ่านไม่ได้ในตอนนี้ ดูจากรูปแล้วกรอกเองได้'; toForm(s); }
+      if (OFF.includes(code)) { off = SlipReader.hosted ? 'ให้ Claude อ่านไม่ได้ในตอนนี้ ดูจากรูปแล้วกรอกเองได้' : 'ยังอ่านสลิปไม่ได้ ใส่ Claude API key ในหน้าตั้งค่าก่อน หรือดูจากรูปแล้วกรอกเอง'; toForm(s); }
       else { s.state = 'stop'; s.why = WHY[code] ? code : 'other'; }
     } finally {
       if (mine === run && s.stop === stop) { s.busy = false; settle(s); pump(); }
